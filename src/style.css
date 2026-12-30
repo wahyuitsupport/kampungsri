@@ -470,13 +470,13 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
 .at #ob     { order: 2 !important; }
 .at .kc     { order: 3 !important; }
 
+
 /* KUNCI POSISI TEMAN DALAM GAME */
 body:not(.awal12) #ob {
-  position: fixed !important;
-  top: 255px !important;
-  right: 16px !important;
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
   left: auto !important;
   bottom: auto !important;
   transform: none !important;
-  transition: none !important;
 }
