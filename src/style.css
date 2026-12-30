@@ -437,3 +437,22 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
   #zm { transform-origin: bottom center; transform: translateX(-50%) scale(0.78) !important; max-width: calc(100vw - 180px) !important; bottom: calc(env(safe-area-inset-bottom, 0px) + 6px) !important; }
   #stk10 { transform-origin: top center; transform: translateX(-50%) scale(0.82); }
 }
+
+/* FIX HP LANDSCAPE: Joystick lebih besar & tombol bawah tepat di tengah */
+@media (max-height: 520px) and (orientation: landscape) {
+  #jy {
+    transform: scale(1.38) !important;
+    transform-origin: bottom left !important;
+    bottom: 18px !important;
+    left: 20px !important;
+  }
+  #ac {
+    left: 50% !important;
+    right: auto !important;
+    bottom: 8px !important;
+    transform: translateX(-50%) scale(0.85) !important;
+    transform-origin: bottom center !important;
+    width: max-content !important;
+    justify-content: center !important;
+  }
+}
