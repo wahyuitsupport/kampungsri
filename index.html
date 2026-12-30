@@ -84,5 +84,13 @@
 <script id="topup-berlian" src="./js/script-49.js"></script>
 <script id="perbaikan-317" src="./js/script-50.js"></script>
 <script id="hp-lancar" src="./js/script-51.js"></script>
-</body>
+<script id="auto-fullscreen-pc">
+function aktifkanFullscreen() {
+  var el = document.documentElement;
+  if (!document.fullscreenElement && el.requestFullscreen) {
+    el.requestFullscreen().catch(function(){});
+  }
+}
+document.addEventListener('pointerdown', aktifkanFullscreen, { once: true });
+</script></body>
 </html>
