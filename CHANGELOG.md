@@ -1,5 +1,11 @@
 # Changelog — Kampung Bu Sri 3D
 
+
+## V210 — 30 Des 2026
+
+- Update auto-release.yml
+- Commit: `82f912d`
+
 Catatan perubahan versi game dan GitHub Releases.
 
 > Versi awal integrasi otomatis mengikuti versi yang sudah tertanam di `index.html` (V209). Riwayat lengkap versi sebelumnya tetap tersedia di menu **Change Log** dalam game. Setiap push ke branch `main` setelah workflow dipasang akan menambahkan entri baru di sini dan membuat GitHub Release.
