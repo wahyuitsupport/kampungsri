@@ -471,3 +471,17 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
 .at .kc     { order: 3 !important; }
 
 
+
+/* KUNCI HUD SAAT POPUP TEMAN */
+body:not(.awal12):has(#om[style*="flex"]) #ob,
+body:not(.awal12):has(#om[style*="block"]) #ob {
+  position: fixed !important;
+  right: 12px !important;
+  top: 235px !important;
+}
+body:not(.awal12):has(#om[style*="flex"]) #vw,
+body:not(.awal12):has(#om[style*="block"]) #vw {
+  position: fixed !important;
+  right: 12px !important;
+  top: 272px !important;
+}
