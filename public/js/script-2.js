@@ -1326,7 +1326,7 @@ function person(shirt,hair,hatC,o){o=o||{};const skn=o.sk!=null?o.sk:SKIN;const 
  if(o.bp){B(.42,.5,.2,o.bp,0,1.0,-.34,g);B(.2,.2,.06,0x1d1d22,0,.82,-.46,g)}
  if(o.k){g.scale.setScalar(.82);g.kid=1}
  wajah15(g,skn);if(o.sc)g.scale.set(o.sc[0],o.sc[1],o.sc[2]);
- sc.add(g);return g}
+ sc.add(g);(window.KBS_ORANG=window.KBS_ORANG||[]).push([g,JSON.stringify([shirt,hair,hatC,o])]);return g}
 var WJ15=new Map();function wajah15(g,sk){var h=g.hd;if(!h)return;h.traverse(function(m){var a=m.isMesh&&m.material;if(!a||Array.isArray(a)||a.transparent||a.map||!a.emissive||a.color.getHex()!==sk)return;var c=WJ15.get(a);if(!c){c=a.clone();c.emissive.setHex(sk).multiplyScalar(.2);WJ15.set(a,c)}m.material=c})}
 
 function anim(g,t,m){if(g.eye){const u=g.eye.userData,map=(g===pl&&S.sl)?u.tidur:(g===pl&&typeof MU16!="undefined"&&MU16.m&&u.fa)?wajah(u.fa[0],u.fa[1],(performance.now()+g.id*700)%3500<130?1:0,u.fa[2],MU16.m):(performance.now()+g.id*700)%3500<130?u.tutup:u.buka;if(g.eye.material.map!==map)g.eye.material.map=map}

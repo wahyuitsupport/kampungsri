@@ -1,0 +1,5 @@
+try{var _pj=localStorage.getItem("kbs_imp274");if(_pj){var _b=JSON.parse(_pj);for(var _n in _b)localStorage.setItem(_n,_b[_n]);localStorage.removeItem("kbs_imp274")}}catch(e){}
+
+(function(){function showErr(m){try{var e=document.getElementById("kbsErr");if(!e){e=document.createElement("div");e.id="kbsErr";e.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#8f1d1d;color:#fff;padding:10px 12px;border-radius:10px;font:12px/1.4 sans-serif;max-height:40vh;overflow:auto;white-space:pre-wrap";e.onclick=function(){e.style.display="none"};document.body.appendChild(e)}e.style.display="block";e.textContent="\u26a0\ufe0f "+m+"\n(ketuk untuk menutup)"}catch(x){}}
+window.showErr=showErr;window.addEventListener("error",function(ev){showErr((ev.message||"Error")+(ev.lineno?" [baris "+ev.lineno+"]":""))});window.addEventListener("unhandledrejection",function(ev){showErr("Promise: "+(ev.reason&&ev.reason.message||ev.reason))});
+if(typeof THREE==="undefined")showErr("Pustaka 3D (three.js) gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.")})();

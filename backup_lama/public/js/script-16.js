@@ -1,0 +1,58 @@
+
+/* ===== V306: roda dan kaki pas di permukaan jalan, garis jalan terang malam hari, zebra cross, CCTV, Natal, halte baru ===== */
+(function(){
+/* ---------- tinggi permukaan ---------- */
+var BS=new WeakMap(),B3=new THREE.Box3(),KD=[],tk=0,_y=[];window.NAIK306=function(){naik()};
+function dasar(g){if(window.DASAR16)return DASAR16(g);var b=BS.get(g);if(b!=null)return b;var m=1e9,sx=g.rotation.x,sz=g.rotation.z;g.updateMatrixWorld(true);g.traverse(function(o){if(!o.isMesh||!o.geometry||/Plane|Circle|Ring|Cone/.test(o.geometry.type)||o.material&&o.material.transparent)return;for(var p=o,v=1;p&&p!==g.parent;p=p.parent)if(p!==g&&!p.visible)v=0;if(!v)return;B3.setFromObject(o);if(!B3.isEmpty())m=Math.min(m,B3.min.y)});b=m>1e8?0:m-g.position.y;if(Math.abs(b)>.6)b=0;BS.set(g,b);return b}
+function kendaraan(){var L=[];function t(g){if(g&&g.isObject3D&&L.indexOf(g)<0)L.push(g)}function e(f){try{f()}catch(x){}}
+ e(function(){VEH.forEach(function(v){t(v.g)})});e(function(){KV12.forEach(function(v){t(v.g)})});e(function(){MT12.forEach(function(v){t(v.g)})});e(function(){EA.V.forEach(function(v){t(v.g)});if(EA.ce)t(EA.ce.g)});e(function(){S.cr.forEach(function(v){t(v.g)})});e(function(){VH.L.forEach(function(v){t(v.g)})});e(function(){t(TPS8.truck)});e(function(){t(SY10.g)});e(function(){KB8.forEach(function(v){t(v.g)})});e(function(){semuaAk283().forEach(function(a){t(a.g)})});e(function(){SF278.G.forEach(function(G){t(G.sh.g)})});e(function(){if(BV10&&BV10.v)t(BV10.v.g||BV10.v)});return L}
+V306.kendaraan=kendaraan;
+var MK=new WeakMap();function muka(g,p){var m=MK.get(g);if(!m)MK.set(g,m={x:1e9,z:0,y:0});var a=p.x-m.x,b=p.z-m.z;if(a*a+b*b>.04){m.x=p.x;m.z=p.z;m.y=PTS3.muka(p.x,p.z)}return m.y}
+function naik(){var i,g,p,y,X=pl.position.x,Z=pl.position.z;_y.length=0;if(PTS3.ok!==1)return;var n=performance.now();if(n-tk>400||n<tk){tk=n;KD=kendaraan()}
+ for(i=0;i<KD.length;i++){g=KD[i];if(!g.visible||g.parent!==sc)continue;p=g.position;if(Math.abs(p.x-X)>120||Math.abs(p.z-Z)>120||p.y>.5)continue;y=muka(g,p);if(!y)continue;_y.push(g,p.y);p.y=y-dasar(g)}
+ var C=PTS3.orang();for(i=0;i<C.length;i++){g=C[i];p=g.position;if(!g.visible||g.parent!==sc||Math.abs(p.x-X)>60||Math.abs(p.z-Z)>60||p.y<-.05||g.legL.rotation.x<-1)continue;if(p.y>.16){if(g!==pl&&window.JPO307&&JPO307.dekat(p.x,p.z)&&p.y<6){var h8=JPO307.warga(g,p.x,p.z);if(h8<=.25)continue}else continue}y=muka(g,p);if(window.JPO307){var y7=JPO307.warga(g,p.x,p.z);if(y7>y)y=y7}if(y>p.y+.01||p.y>.16&&y>.25){_y.push(g,p.y);p.y=y}}
+ if(S.vOn&&VMS&&VMS.visible){var b=BS.get(VMS);if(b==null){VMS.position.y=0;pl.updateMatrixWorld(true);b=1e9;VMS.traverse(function(o){if(o.isMesh&&!(o.material&&o.material.transparent)){B3.setFromObject(o);b=Math.min(b,B3.min.y)}});b-=pl.position.y;if(Math.abs(b)>.6)b=0;BS.set(VMS,b)}VMS.position.y=-b}}
+(function(){var q=R.render;R.render=function(s,c){if(s!==sc)return q.call(this,s,c);if(S.on)try{dudukSapu307()}catch(e){errOnce("dk307",e)}if(!(window.HALUS16&&HALUS16.on))try{naik()}catch(e){errOnce("y306",e)}try{return q.apply(this,arguments)}finally{for(var i=0;i<_y.length;i+=2)_y[i].position.y=_y[i+1]}}})();
+/* ---------- zebra cross ---------- */
+V306.zebra=[[0,-1.5,1],[0,9.5,1],[-5.6,4,1],[5.6,4,1],[-24.5,4,2],[47,4],[72.5,4,2],[0,42.5,2],[0,-52],[33,65.71],[36.6,13],[63.2,13],[86.3,-4.5],[170.5,64]].map(function(z){var d=PTS3.dekat(z[0],z[1]),n=PTS3.pusat(z[0],z[1]);if(z[2]){n=[z[0],z[1]];d=z[0]?[0,0,1,0]:[0,0,0,1]}return{x:n[0],z:n[1],tx:d[2],tz:d[3],a:Math.atan2(d[2],d[3]),w:3.1,h:z[2]===1?.95:1.25,d6:1,g:new THREE.Object3D()}});
+V306.zebra.forEach(function(z){ZB19.L.push(z)});
+PTS3.zebra=V306.zebra;
+/* ---------- garis jalan: tetap terlihat malam hari ---------- */
+var gl=-1;function garis(){var n=isNight()||S.h<6?1:0;if(n===gl||!PTS3.garis)return;gl=n;PTS3.garis.forEach(function(m){if(m.material.emissive){m.material.emissive.setHex(n?0x6a675f:0);m.renderOrder=4}})}
+/* ---------- papan nama pangkalan menyala ---------- */
+function papan(){var n=isNight()||S.h<6?1:0;if(!DPA297.g||DPA297.pn6===n)return;DPA297.pn6=n;[DPA297.nama,DPA297.g.children.filter(function(c){return c.name=="Depot_Signs"})[0]].forEach(function(m){if(!m)return;var t=m.material;if(t.map&&!t.emissiveMap){t.emissiveMap=t.map;t.needsUpdate=true}t.emissive.setHex(n?0xffffff:0);t.emissiveIntensity=n?.95:0})}
+/* ---------- CCTV: letak tiang, arah kamera, dan nama kanal ---------- */
+var CC=[["Simpang 4 · Lampu Merah",[8.8,6.5,10.4],[-1,0,2.5]],["Pos Security",[13.5,3.6,9.8],[10.5,1,14],3.6],["Warung Kita",[19.75,5,-5.4],[11.5,1,-10]],["Warung Bu Sri",[-10.5,5,-2.4],[-14,1,-9]],["Warung Kopi",[-17,5,-2.6],[-24,1,-8]],["Balai Desa",[36.6,5.5,-3],[27,1,-10]],["Pasar Bu Tuti",[30.4,6,8.8],[23.5,1,17]],["TPS Desa",[-12,4.2,9.8],[-10,1,15],4.2],["Masjid Al-Ikhlas",[8.5,5.5,27.2],[22,1,39],5.5],
+ ["Gerbang Desa",[55,6,-2.4],[62,2,9],6],["Bundaran Komplek & Tugu",[76.6,7,33.6],[88,1,44]],["Komplek",[93.7,7,57],[88,1,78]],["Taman Bermain",[104.5,5.4,53],[114,1,62]],
+ ["Sekolah · Gerbang",[29.3,5,73.3],[34,0,66],5],["Sekolah · Lapangan",[37.1,5,89.2],[48,0,79],5],["Bundaran Sekolah",[8.6,6,108],[0,0,101]],["Jalan Lingkar Sekolah",[-42,5,97],[-32,0,111],5],["Jalan Belakang Sekolah",[70,6,127],[56,0,134]],
+ ["Jalan Pasar",[45.5,5,29.5],[37,0,42]],["Jalan Bank",[79.8,5,-7.8],[86,0,-14],5],["Jalan Komplek Timur",[131,6,49.8],[145,0,42]],["Bundaran KOPDES",[116,6.5,11.6],[107,0,3]],["KOPDES Merah Putih",[139,5.2,10.8],[140,1,-8]],["MBG Dapur",[167,5.2,10.8],[167,1,-8]],["Toko Baju Mode Desa",[164,5.6,66],[162,1,57]],
+ ["Pangkalan Angkot · Gerbang",[-54.5,6,8.9],[-64,1,14]],["Pangkalan Angkot · Parkir",[-98,6,12.6],[-80,0,30]],["Danau Kampung",[-43,5,62],[-58,0,76]],["Peternakan Sapi · Gerbang",[11,5.2,-54],[25,1,-58]],["Peternakan Sapi · Kandang",[31.9,5.2,-52.2],[26,0,-62],5.2],["Lereng Gunung",[-25,5.4,-92.5],[-31,1,-100.5]]];
+var LM={"Simpang 4 · Lampu Merah":"Perempatan Jalan Raya","Pos Security":"Pos Ronda","Bundaran Komplek & Tugu":"Bundaran & Tugu","Bundaran Sekolah":"Jalan Memutar ke Sekolah","Sekolah · Lapangan":"Sekolah · Halaman"};
+function bebasCC(x,z,me){if(window.TANAH308&&TANAH308(x,z)<.7)return false;if(PTS3.dalam(x,z))return false;var d=PTS3.dekat(x,z);if(d&&d[0]<5.7)return false;if(RC.some(function(r){return r!==me&&x>r[0]-.7&&x<r[2]+.7&&z>r[1]-.7&&z<r[3]+.7}))return false;return !cols.some(function(c){return c.r<9&&Math.hypot(c.x-x,c.z-z)<c.r+.6})}
+function cctv(){var A=[],G=[];try{cc15()}catch(e){}CC.forEach(function(c){var i=CCS.findIndex(function(q){return q[0]==c[0]||q[0]==LM[c[0]]||q[0]==c[0].split(" · ")[0]&&!A.some(function(a){return a===q})}),q,g,rc=null;
+  if(i>=0&&A.indexOf(CCS[i])<0){q=CCS[i];g=CCG[i];rc=RC.filter(function(r){return Math.abs(r[0]-(q[1][0]-.3))<.02&&Math.abs(r[1]-(q[1][2]-.3))<.02&&r[4]===3})[0]}else{q=[c[0],[0,5,0],[0,0,0]];g=new THREE.Group();cam10(g,c[1][1]);sc.add(g)}
+  var x=c[1][0],z=c[1][2],ok=c[3]||bebasCC(x,z,rc);for(var r=.8;r<9&&!ok;r+=.8)for(var a=0;a<12&&!ok;a++){var x2=c[1][0]+Math.cos(a*.524)*r,z2=c[1][2]+Math.sin(a*.524)*r;if(bebasCC(x2,z2,rc)){x=x2;z=z2;ok=1}}
+  var h=c[3]||q[1][1]||c[1][1];if(c[3]&&g){while(g.children.length)g.remove(g.children[0]);cam10(g,h)}q[0]=c[0];q[1]=[x,h,z];q[2]=c[2];g.position.set(x,0,z);g.rotation.y=Math.atan2(c[2][0]-x,c[2][2]-z);if(!rc){rc=[0,0,0,0,3];RC.push(rc)}rc[0]=x-.3;rc[1]=z-.3;rc[2]=x+.3;rc[3]=z+.3;A.push(q);G.push(g)});
+ CCS.forEach(function(q,i){if(A.indexOf(q)<0){A.push(q);G.push(CCG[i])}});CCS.length=0;CCG.length=0;A.forEach(function(q){CCS.push(q)});G.forEach(function(g){CCG.push(g)});CC15=CCS.length;try{for(var k in CCYW)delete CCYW[k];for(k in CCPT)delete CCPT[k];for(k in CCZ)delete CCZ[k]}catch(e){}CCI=0;GRN=-1;rsCcRefresh19()}
+/* ---------- hiasan Natal: berjajar rapi per tempat, tidak di jalan dan trotoar ---------- */
+function natal(){var g=XM280.g;if(!g||g.r306||!DPA297.ok||!window.V311||!V311.siap)return;g.r306=1;V311.natal(g);GRN=-1;V306.natal=1}
+/* ---------- rumput di atas aspal dan trotoar ---------- */
+function injak(x,z){if(PTS3.dalam(x,z))return true;var d=PTS3.dekat(x,z);return!!(d&&d[0]<5.6)}
+var gb=grBad19;grBad19=function(x,z){return(PTS3.ok===1&&injak(x,z))||gb.apply(this,arguments)};
+/* ---------- halte: angkot A berhenti tepat di haltenya, ditambah halte baru ---------- */
+function halte(){try{cols.filter(function(c){return c.x>-68&&c.x<-55&&c.z>-6.5&&c.z<-1&&!c.h&&c.r>=.4}).forEach(function(c){treeCut19(c.x,c.z,c.r>=.9?5:2);var i=cols.indexOf(c);if(i>=0)cols.splice(i,1)});for(var q7=-66;q7<=-57;q7+=1.5)treeCut19(q7,-2.8,1.3)}catch(e){errOnce("hb307",e)}var P=route12(),i,k;for(k=0;k<4;k++){var H=SP12[k],o=SI12[k];if(!H||!H.h||o==null)continue;var q=ht12(H,0,4.95),b=-1,bd=1e9;for(i=0;i<P.length;i++){var d=Math.hypot(P[i][0]-q[0],P[i][1]-q[1]);if(d<bd&&(P[i][2]==null||i===o)){bd=d;b=i}}if(b>=0&&bd<3&&b!==o){P[o][2]=null;P[b][2]=k;SI12[k]=b}}
+ [["Halte Pangkalan Angkot",-61.6,-2.4,0]].forEach(function(h){if(SP12.some(function(q){return q.nm==h[0]}))return;for(var dx=0;dx<=16;dx+=1)for(var s=-1;s<2;s+=2){var x=h[1]+dx*s,c=eaHCalc19(x,h[2]);if(x<-64.4||!c||!c.ok)continue;var H=eaHAdd19({x:c.x,z:c.z,ry:c.ry,nm:h[0],d:1,b6:1});if(H)return}console.warn("halte306",h[0])})}
+var hd=eaHDel19;eaHDel19=function(H){if(H&&H.ea&&H.ea.b6){toast(t16("Halte desa tidak bisa dihapus","Village stops cannot be removed"),2000);return false}return hd.apply(this,arguments)};
+/* ---------- tombol lampu kendaraan ---------- */
+var tb=null;function mati(){return !!V306.d().hl0}
+V306.lampuMati=function(){return !!(S.d306&&S.d306.hl0)};
+function ganti(){var d=V306.d();d.hl0=d.hl0?0:1;if(d.hl0&&S.sen)setSen(false);toast(d.hl0?"💡 "+t16("Lampu kendaraan dimatikan","Vehicle lights off"):"💡 "+t16("Lampu kendaraan menyala saat gelap","Vehicle lights on after dark"),1800);simpan();gaya()}
+function gaya(){if(tb){var t="💡 "+(V306.lampuMati()?t16("Lampu: MATI (K)","Lights: OFF (K)"):t16("Lampu: NYALA (K)","Lights: ON (K)"));if(tb._t!==t){tb._t=t;tb.textContent=t}}}
+function tombol(){if(!tb){tb=document.createElement("button");tb.id="lk306";tb.onclick=function(e){e.stopPropagation();ganti()};document.body.appendChild(tb);var st=document.createElement("style");st.textContent="#lk306{position:fixed;right:12px;z-index:7;display:none;padding:9px 14px;border-radius:16px;border:2px solid #fff;background:linear-gradient(#ffd75e,#e0a020);color:#3a2600;font:800 13px system-ui,sans-serif;box-shadow:0 4px 0 #9a6a10}#lk306:active{transform:translateY(3px);box-shadow:0 1px 0 #9a6a10}";document.head.appendChild(st);addEventListener("keydown",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.code=="KeyK"&&!e.repeat&&S.on&&S.vOn&&!S.pause&&!S.talk)ganti()})}
+ var h=document.getElementById("hn10"),v=h&&h.style.display!="none"&&S.vOn&&S.on&&!S.pause&&!S.talk&&!S.zn&&!document.body.classList.contains("talk");tb.style.display=v?"block":"none";if(v){var r=h.getBoundingClientRect(),z=+getComputedStyle(document.body).zoom||1;tb.style.bottom=Math.round((innerHeight-r.top)/z+10)+"px";gaya()}}
+/* ---------- jalan sekali setelah semua siap, lalu ringan tiap 0,5 detik ---------- */
+var st=0,t=0,cd=cdTick12;cdTick12=function(dt,ts){var r=cd.apply(this,arguments);if(!S.on)return r;t+=dt;if(t<.5)return r;t=0;
+ try{garis();papan();tombol()}catch(e){errOnce("gr306",e)}
+ if(st==0&&PTS3.ok===1&&PTS3.lampu&&window.__cc19&&EH.cc&&DPA297.ok&&EH.loaded){st=1;try{halte()}catch(e){errOnce("ht306",e)}try{cctv()}catch(e){errOnce("cc306",e)}try{V306.semak=PTS3.semak()}catch(e){errOnce('sm306',e)}try{grApply19()}catch(e){}}
+ if(st==1){try{natal()}catch(e){errOnce("nt306",e)}}return r};
+})();

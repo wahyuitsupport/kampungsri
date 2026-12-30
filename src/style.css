@@ -425,54 +425,9 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
 @media(max-height:500px) and (orientation:landscape){#aw .lg{width:8.4em}#aw h2{margin-left:3.9em;height:3.3em}#aw .cs{margin:.35em 0 .6em}#aw .gr18{margin-top:.75em;gap:.5em}#aw .gr18 button{font-size:1.1em;padding:.55em .4em .6em}#aw .u19row button.sec{margin-top:.75em!important;font-size:1em!important}#aw .sv18{display:none}#aw .so18{margin-top:.6em}#aw .so18 a,#aw .so18 button{font-size:1em;padding:.4em .7em .45em}#aw .kr18{height:14.6em}#aw .kd18 b{font-size:1.18em}#aw .kd18 small{display:none}#aw .kd18 button{padding:.6em .8em .7em}#aw .s18 .t18 p{font-size:1em}#aw .s18 .t18{width:14.4em}#aw .s18 .a18{font-size:1.05em}#aw .kr18 .ev .lh18{display:none}}
 @media(orientation:portrait),(max-width:760px) and (min-height:501px){#aw .lg{width:8.6em}#aw .gr18 button{font-size:1em;min-height:3em}#aw .kr18{order:1;margin-top:1.5em;height:15.6em;width:100%}#aw .kd18{order:2;margin-top:.9em;width:100%}#aw .cl{order:3!important}#aw .so18 a,#aw .so18 button{font-size:.88em;min-height:2.9em}#aw .sv18{font-size:.86em}#aw .ka .at{z-index:4}#p18 .gb{height:232px}#p18 .gb div{width:100%;padding:15px 17px}#p18 .gb img{height:50%;right:50%;transform:translateX(50%)}#p18 .kk{justify-content:stretch}#p18 .kk .tb{flex:1}}
 @media(prefers-reduced-motion:reduce){#aw .kr18 .s18,#p18 .kt18{transition:none;animation:none}}
-
-/* === Optimasi Skala HUD HP Landscape (Zoom 100%) === */
-@media (max-height: 520px) and (orientation: landscape) {
-  #kiri { transform-origin: top left; transform: scale(0.76); }
-  #qp { transform-origin: top right; transform: scale(0.78); max-width: 190px; }
-  #cp { transform-origin: top center; transform: translateX(-50%) scale(0.78); }
-  #jy { transform-origin: bottom left; transform: scale(0.78); left: 10px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
-  #jm, #ac, #vh9 { transform-origin: bottom right; transform: scale(0.8); }
-  #rn10 { transform-origin: bottom left; transform: scale(0.78); bottom: calc(env(safe-area-inset-bottom, 0px) + 115px) !important; }
-  #zm { transform-origin: bottom center; transform: translateX(-50%) scale(0.78) !important; max-width: calc(100vw - 180px) !important; bottom: calc(env(safe-area-inset-bottom, 0px) + 6px) !important; }
-  #stk10 { transform-origin: top center; transform: translateX(-50%) scale(0.82); }
-}
-
-
-
-
 /* FIX HP LANDSCAPE & TABLET (OTOMATIS SEMUA DEVICE <= 1100px) */
 @media (max-width: 1100px) and (orientation: landscape) {
-  #jy {
-    touch-action: none !important;
-    user-select: none !important;
-    -webkit-user-select: none !important;
-    width: clamp(110px, 16vw, 150px) !important;
-    height: clamp(110px, 16vw, 150px) !important;
-    bottom: clamp(14px, 3vh, 26px) !important;
-    left: clamp(14px, 3vw, 28px) !important;
-    z-index: 60 !important;
-  }
-  #zm {
-    position: fixed !important;
-    left: 50% !important;
-    right: auto !important;
-    bottom: clamp(8px, 1.8vh, 16px) !important;
-    transform: translateX(-50%) scale(1) !important;
-    transform-origin: bottom center !important;
-    margin: 0 !important;
-    width: max-content !important;
-    max-width: 78vw !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 6px !important;
-    z-index: 50 !important;
-  }
-  #zm button {
-    font-size: clamp(12px, 1.45vw, 15px) !important;
-    padding: clamp(7px, 1.1vh, 11px) clamp(11px, 1.4vw, 16px) !important;
-    min-height: 36px !important;
-    white-space: nowrap !important;
-  }
+ #jy { touch-action: none !important; user-select: none !important; -webkit-user-select: none !important; width: clamp(110px, 16vw, 150px) !important; height: clamp(110px, 16vw, 150px) !important; bottom: clamp(14px, 3vh, 26px) !important; left: clamp(14px, 3vw, 28px) !important; z-index: 60 !important; }
+ #zm { position: fixed !important; left: 50% !important; right: auto !important; bottom: clamp(8px, 1.8vh, 16px) !important; transform: translateX(-50%) scale(1) !important; transform-origin: bottom center !important; width: max-content !important; max-width: 78vw !important; display: flex !important; justify-content: center !important; align-items: center !important; gap: 6px !important; z-index: 50 !important; }
+ #zm button { font-size: clamp(12px, 1.45vw, 15px) !important; padding: clamp(7px, 1.1vh, 11px) clamp(11px, 1.4vw, 16px) !important; min-height: 36px !important; white-space: nowrap !important; }
 }

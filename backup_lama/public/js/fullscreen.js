@@ -1,0 +1,1 @@
+document.addEventListener('pointerdown',function autoFS(){if(!document.fullscreenElement){var e=document.documentElement;if(e.requestFullscreen)e.requestFullscreen().catch(()=>{});else if(e.webkitRequestFullscreen)e.webkitRequestFullscreen();}},{once:true});
