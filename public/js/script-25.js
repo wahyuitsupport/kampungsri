@@ -78,7 +78,7 @@ function isi(){var lama=false,Q={};try{var sj=localStorage.getItem(KEY);lama=!!s
 var vis=null;function tampak(){var v=st.style.display!="none"&&getComputedStyle(st).display!="none";if(v!==vis){vis=v;document.body.classList.toggle("awal12",v);if(v)isi()}if(v){if(++tk%9==0)isi();letakTombol()}}var tk=0;
 /* tombol suara dan Teman (versi online) disejajarkan dengan tombol Cara bermain */
 var ltk=document.createElement("style"),ltx="";document.head.appendChild(ltk);
-function letakTombol(){}";x-=8});if(t!==ltx){ltx=t;ltk.textContent=t}}
+function letakTombol(){}
 st.addEventListener("scroll",function(){if(aw)letakTombol()},{passive:true});
 /* ================= indikator kiri atas ================= */
 var hc=document.createElement("style");hc.id="hud12css";var H="body.hnew.h12 ";
