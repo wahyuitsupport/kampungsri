@@ -156,3 +156,6 @@ pf19UI=function(el,bt,wide){ui0.apply(this,arguments);var T=[];
 
 document.body.classList.add('v318-ready');
 
+
+document.documentElement.classList.add('v318-ready');
+
