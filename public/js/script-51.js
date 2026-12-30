@@ -153,3 +153,6 @@ pf19UI=function(el,bt,wide){ui0.apply(this,arguments);var T=[];
  saklar("f30","⏱️",t16("Kunci 30 FPS (lebih stabil, tidak cepat panas)","Lock 30 FPS (steadier, cooler phone)"));
  function segar(){T.forEach(function(q,i){q[0].textContent=q[1]();q[0].disabled=i>0&&!aktif();q[0].style.opacity=q[0].disabled?.45:1})}segar()};
 })();
+
+document.body.classList.add('v318-ready');
+
