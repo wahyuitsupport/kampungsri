@@ -1,1 +1,140 @@
+name: Auto Release Kampung Bu Sri 3D
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kampungsri-auto-release-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Update version, changelog, and GitHub Release
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Update in-game version and changelog
+        id: update
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message || 'Pembaruan game Kampung Bu Sri 3D' }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          python3 <<'PY'
+          import os, re, json
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          from pathlib import Path
+
+          index_path = Path('index.html')
+          if not index_path.exists():
+              raise SystemExit('index.html tidak ditemukan di root repository.')
+
+          html = index_path.read_text(encoding='utf-8')
+          match = re.search(r'var\s+VER19\s*=\s*"V(\d+)"\s*,\s*VERD19\s*=\s*"([^"]*)"\s*;', html)
+          if not match:
+              raise SystemExit('Penanda versi VER19/VERD19 tidak ditemukan. File game tidak diubah.')
+
+          old_num = int(match.group(1))
+          new_num = old_num + 1
+          version = f'V{new_num}'
+          today = datetime.now(ZoneInfo('Asia/Jakarta'))
+          months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
+          date_text = f'{today.day} {months[today.month - 1]} {today.year}'
+          iso_date = today.strftime('%Y-%m-%d')
+
+          raw_message = os.environ.get('COMMIT_MESSAGE', 'Pembaruan game Kampung Bu Sri 3D').strip()
+          lines = [line.strip() for line in raw_message.splitlines() if line.strip()]
+          summary = (lines[0] if lines else 'Pembaruan game Kampung Bu Sri 3D')[:100]
+          full_message = '\n'.join(lines) if lines else summary
+          short_sha = os.environ.get('COMMIT_SHA', '')[:7]
+
+          html = html[:match.start()] + f'var VER19="{version}",VERD19="{date_text}";' + html[match.end():]
+
+          # Tambahkan versi baru ke paling atas daftar Change Log yang sudah dipakai game.
+          marker = 'var CL19=['
+          if marker not in html:
+              raise SystemExit('Daftar CL19 tidak ditemukan. File game tidak diubah lebih lanjut.')
+          detail = f'Pembaruan otomatis dari GitHub: {summary} (commit {short_sha}).'
+          entry = (
+              '{v:' + json.dumps(version, ensure_ascii=False) +
+              ',d:' + json.dumps(date_text, ensure_ascii=False) +
+              ',n:' + json.dumps(summary, ensure_ascii=False) +
+              ',a:[["b",' + json.dumps(detail, ensure_ascii=False) + ']]},\n'
+          )
+          html = html.replace(marker, marker + '\n' + entry, 1)
+          index_path.write_text(html, encoding='utf-8')
+
+          changelog = Path('CHANGELOG.md')
+          if not changelog.exists():
+              changelog.write_text('# Changelog — Kampung Bu Sri 3D\n\n', encoding='utf-8')
+          old_log = changelog.read_text(encoding='utf-8')
+          new_section = (
+              f'## {version} — {date_text}\n\n'
+              f'- {summary}\n'
+              f'- Commit: `{short_sha}`\n\n'
+          )
+          if f'## {version} — ' not in old_log:
+              if old_log.startswith('# Changelog'):
+                  parts = old_log.split('\n', 2)
+                  if len(parts) == 3:
+                      old_log = parts[0] + '\n' + parts[1] + '\n\n' + new_section + parts[2].lstrip('\n')
+                  else:
+                      old_log = old_log.rstrip() + '\n\n' + new_section
+              else:
+                  old_log = new_section + old_log
+              changelog.write_text(old_log, encoding='utf-8')
+
+          notes = (
+              f'## Kampung Bu Sri 3D {version}\n\n'
+              f'**Tanggal:** {date_text}\n\n'
+              f'### Perubahan\n{chr(10).join("- " + line for line in lines) if lines else "- " + summary}\n\n'
+              f'**Commit:** `{short_sha}`\n'
+          )
+          Path('/tmp/release-notes.md').write_text(notes, encoding='utf-8')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+              out.write(f'version={version}\n')
+              out.write(f'tag=v{new_num}\n')
+              out.write(f'date={iso_date}\n')
+          print(f'Versi game diperbarui: {version}')
+          PY
+
+      - name: Commit updated game version and changelog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html CHANGELOG.md
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan versi atau changelog untuk disimpan."
+            exit 1
+          fi
+          git commit -m "chore(release): ${{ steps.update.outputs.version }} [skip ci]"
+          git push origin HEAD:main
+
+      - name: Create version tag
+        env:
+          RELEASE_TAG: ${{ steps.update.outputs.tag }}
+        run: |
+          git tag "$RELEASE_TAG"
+          git push origin "$RELEASE_TAG"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.update.outputs.tag }}
+          RELEASE_VERSION: ${{ steps.update.outputs.version }}
+        run: |
+          gh release create "$RELEASE_TAG" \
+            --title "Kampung Bu Sri 3D $RELEASE_VERSION" \
+            --notes-file /tmp/release-notes.md
 
