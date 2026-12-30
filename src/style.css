@@ -473,6 +473,7 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
 
 
 
+
 /* RESPONSIF HP: JOYSTICK & BAR TOMBOL BAWAH */
 @media (max-width: 950px), (max-height: 520px) {
   #jy {
@@ -489,9 +490,11 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
     top: 26px !important;
   }
   #zm {
-    left: 50% !important;
-    right: auto !important;
-    transform: translateX(-50%) !important;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    margin: 0 auto !important;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 6px) !important;
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -500,7 +503,6 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
     gap: 4px !important;
     width: max-content !important;
     max-width: 96vw !important;
-    margin: 0 !important;
     z-index: 25 !important;
   }
   #zm button {
