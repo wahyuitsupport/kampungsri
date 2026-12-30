@@ -431,3 +431,8 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
  #zm { position: fixed !important; left: 50% !important; right: auto !important; bottom: clamp(8px, 1.8vh, 16px) !important; transform: translateX(-50%) scale(1) !important; transform-origin: bottom center !important; width: max-content !important; max-width: 78vw !important; display: flex !important; justify-content: center !important; align-items: center !important; gap: 6px !important; z-index: 50 !important; }
  #zm button { font-size: clamp(12px, 1.45vw, 15px) !important; padding: clamp(7px, 1.1vh, 11px) clamp(11px, 1.4vw, 16px) !important; min-height: 36px !important; white-space: nowrap !important; }
 }
+
+
+/* SEMBUNYIKAN GLITCH HALAMAN LAMA */
+#st { background: #0f172a !important; }
+#st > h1, #st > p, #st > #vnw, #st > #go, #st > #saveInfo { visibility: hidden !important; }
