@@ -465,3 +465,7 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
   padding: 0 !important;
   border-radius: 50% !important;
 }
+/* URUTAN TOMBOL HEADER */
+.at #u19snd { order: 1 !important; }
+.at #ob     { order: 2 !important; }
+.at .kc     { order: 3 !important; }
