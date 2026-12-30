@@ -78,7 +78,7 @@ function isi(){var lama=false,Q={};try{var sj=localStorage.getItem(KEY);lama=!!s
 var vis=null;function tampak(){var v=st.style.display!="none"&&getComputedStyle(st).display!="none";if(v!==vis){vis=v;document.body.classList.toggle("awal12",v);if(v)isi()}if(v){if(++tk%9==0)isi();letakTombol()}}var tk=0;
 /* tombol suara dan Teman (versi online) disejajarkan dengan tombol Cara bermain */
 var ltk=document.createElement("style"),ltx="";document.head.appendChild(ltk);
-function letakTombol(){var at=aw.querySelector(".at .kc").getBoundingClientRect(),x=at.left-8,t="";["ob","u19snd"].forEach(function(i){var b=document.getElementById(i);if(!b)return;var w=b.offsetWidth;if(!w)return;x-=w;t+="body.awal12 #"+i+"{position:fixed!important;left:"+Math.round(x)+"px!important;right:auto!important;bottom:auto!important;top:"+Math.round(at.top+(at.height-b.offsetHeight)/2)+"px!important;transform:none!important;z-index:61}";x-=8});if(t!==ltx){ltx=t;ltk.textContent=t}}
+function letakTombol(){}";x-=8});if(t!==ltx){ltx=t;ltk.textContent=t}}
 st.addEventListener("scroll",function(){if(aw)letakTombol()},{passive:true});
 /* ================= indikator kiri atas ================= */
 var hc=document.createElement("style");hc.id="hud12css";var H="body.hnew.h12 ";
