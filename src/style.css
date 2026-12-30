@@ -471,12 +471,3 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
 .at .kc     { order: 3 !important; }
 
 
-/* KUNCI POSISI TEMAN DALAM GAME */
-body:not(.awal12) #ob {
-  position: static !important;
-  top: auto !important;
-  right: auto !important;
-  left: auto !important;
-  bottom: auto !important;
-  transform: none !important;
-}
