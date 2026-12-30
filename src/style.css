@@ -438,7 +438,8 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
   #stk10 { transform-origin: top center; transform: translateX(-50%) scale(0.82); }
 }
 
-/* FIX HP LANDSCAPE: Joystick lebih besar & tombol bawah tepat di tengah */
+
+/* FIX HP LANDSCAPE: Joystick (#jy) lebih besar & Baris tombol bawah (#zm) center */
 @media (max-height: 520px) and (orientation: landscape) {
   #jy {
     transform: scale(1.38) !important;
@@ -446,31 +447,16 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
     bottom: 18px !important;
     left: 20px !important;
   }
-  #ac {
+  #zm {
+    position: fixed !important;
     left: 50% !important;
     right: auto !important;
     bottom: 8px !important;
-    transform: translateX(-50%) scale(0.85) !important;
+    transform: translateX(-50%) scale(0.88) !important;
     transform-origin: bottom center !important;
     width: max-content !important;
-    justify-content: center !important;
-  }
-}
-
-/* FORCE CENTER TOMBOL BAWAH (#ac) DI HP LANDSCAPE */
-@media (max-height: 520px) and (orientation: landscape) {
-  #ac {
-    position: fixed !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 8px !important;
-    margin: 0 auto !important;
-    transform: scale(0.88) !important;
-    transform-origin: bottom center !important;
-    width: fit-content !important;
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
-    z-index: 50 !important;
   }
 }
