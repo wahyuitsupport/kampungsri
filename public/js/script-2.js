@@ -10552,7 +10552,7 @@ var AK4D=0;
 (function(){var q=cdTick12;cdTick12=function(dt,ts){q.apply(this,arguments);try{if(!AK4D&&S.on&&AK12.length==2&&R12.length){AK4D=1;var e1=akMake12(0);e1.k=2;e1.t0=6.6;AK12.push(e1)}}catch(e){AK4D=1;errOnce("ak4",e)}}})();
 // V251: tombol HUD otomatis tersembunyi saat ada popup/menu besar (berlaku juga untuk tombol baru ke depan)
 (function(){var st=document.createElement("style");st.textContent="body.pop19 #rsb19,body.pop19 #ql,body.pop19 #qp,body.pop19 #rv19,body.pop19 #rn10,body.pop19 #vh9,body.pop19 #hn10,body.pop19 #ac,body.pop19 #jm,body.pop19 #ph,body.pop19 #jy,body.pop19 #xn16,body.pop19 .hud19{visibility:hidden!important;pointer-events:none!important}";document.head.appendChild(st);
- var skip={rsb19:1,ql:1,qp:1,rv19:1,rn10:1,vh9:1,hn10:1,ac:1,jm:1,ph:1,jy:1,xn16:1,kiri:1,hd:1,tb:1};
+ var skip={rsb19:1,ql:1,qp:1,rv19:1,rn10:1,vh9:1,hn10:1,ac:1,jm:1,ph:1,jy:1,xn16:1,kiri:1,hd:1,tb:1,om:1};
  function chk(){try{var W=innerWidth,H=innerHeight,on=false,k=document.body.children;for(var i=0;i<k.length&&!on;i++){var e=k[i];if(!e.id&&!e.className)continue;if(skip[e.id]||e.tagName=="CANVAS"||e.tagName=="SCRIPT"||e.tagName=="STYLE")continue;var c=getComputedStyle(e);if(c.position!="fixed"||c.display=="none"||c.visibility=="hidden"||c.pointerEvents=="none"||+c.opacity<.2)continue;var r=e.getBoundingClientRect();if(r.width>=W*.55&&r.height>=H*.4)on=true}document.body.classList.toggle("pop19",on)}catch(e){}}
  setInterval(chk,300)})();
 
