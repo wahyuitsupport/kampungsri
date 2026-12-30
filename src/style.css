@@ -438,19 +438,20 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
 
 
 
+
 /* RAPIKAN BUTTON TEMAN */
 body.awal12 #ob,
 body.awal12 #u19snd {
   position: fixed !important;
-  top: 14px !important;
+  top: 22px !important;
   bottom: auto !important;
   left: auto !important;
   transform: none !important;
   transition: none !important;
   opacity: 1 !important;
   pointer-events: auto !important;
-  height: 44px !important;
-  min-height: 44px !important;
+  height: 40px !important;
+  min-height: 40px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -462,11 +463,11 @@ body.awal12 #u19snd {
   z-index: 61 !important;
 }
 body.awal12 #ob {
-  right: 165px !important;
+  right: 185px !important;
 }
 body.awal12 #u19snd {
-  right: 268px !important;
-  width: 44px !important;
+  right: 295px !important;
+  width: 40px !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
   border-radius: 50% !important;
