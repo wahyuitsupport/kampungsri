@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Kampung Bu Sri 3D</title>
+<meta name="claude:search" content="Game simulasi kampung Indonesia dalam 3D dari sudut orang ketiga. Jelajahi kampung, selesaikan misi, bangun dan kelola warung sendiri, belanja di pasar atau online dengan kurir motor, atur harga dan promo, naikkan level upgrade, dan lihat laporan laba harian. Mirip game simulasi warung atau open world kecil.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="kiri"><div class="p" id="hd"><b id="mo">Rp 0</b><small id="ck" style="display:block;color:var(--mut)">07:00</small><small id="sk" style="display:block;color:var(--mut)"></small></div><div id="tb"><button id="ph">📱 Belanja online</button><button id="kl">🏪 Kelola warung</button><button id="hp" class="sec"></button><button id="saveExit" class="sec">💾 Simpan & keluar</button><button id="mu">🔊</button></div><div class="p" id="sp"><b>🔊 Pengaturan suara</b><label><span>🎵 Musik latar (BGM) <em id="sbv"></em></span><input type="range" id="sb" min="0" max="100" step="1"></label><label><span>🐔 Suara lain <em id="ssv"></em></span><small>ayam, hujan, petir, burung, jangkrik</small><input type="range" id="ss" min="0" max="100" step="1"></label><button id="sm" class="sec"></button></div></div><div id="fl"></div>
+
+<div class="p" id="cp"><span id="ar">▲</span><small id="ad"></small></div>
+<div class="p" id="qp"><b>Misi</b><button id="ql" type="button">📋 Daftar</button><span id="qt"></span><small id="qs"></small></div>
+<div class="p" id="ts" role="status"></div>
+<div class="p" id="dlg"><div id="dn"></div><div id="dt"></div><div id="db"></div></div>
+<button id="ac"></button><button id="jm">Lompat</button>
+<div id="zm"><button id="zi" aria-label="Perbesar">＋</button><button id="zo" aria-label="Perkecil">－</button><button id="fw">🧭 Ikuti</button><button id="lh">🔨 Lihat</button></div>
+<div id="pn"><div id="bx"></div></div>
+
+<div id="jy"><div id="kn"></div></div>
+<div id="cc"><div id="cch"><b>📹 CCTV</b><span id="ccn"></span><button id="ccp">◀</button><button id="ccx">▶</button><button id="ccq">✕ Tutup</button></div><div id="ccv"><i id="ccr">● REC</i><i id="cct"></i></div></div><div id="fb"><div id="fbi"></div><small id="fbt"></small></div><div id="kb"></div>
+<div id="st"><h1>Kampung Bu Sri</h1><p>Jelajahi kampung dalam 3D, selesaikan misi, lalu kelola warung: beli telur dan beras di pasar, masak, dan layani pembeli.</p><p>Gerak: WASD atau panah. Shift untuk lari, Spasi untuk lompat, Q/R atau geser layar untuk memutar kamera. Tekan E untuk bicara atau mengambil barang.</p><div id="vnw"><label for="vni">Nama desa / komplek</label><input id="vni" maxlength="18" value="Sukamakmur" autocomplete="off"></div><button id="go">Mulai bermain</button><small id="saveInfo" style="opacity:.85">Penyimpanan otomatis aktif di browser ini.</small></div>
+<script src="./js/script-1.js"></script>
+<script src="./js/script-2.js"></script>
+<script src="./js/script-3.js"></script>
+<script src="./js/script-4.js"></script>
+<script id="pangkalan-angkot" src="./js/script-5.js"></script>
+<script id="angkot-v2" src="./js/script-6.js"></script>
+<script id="pengendara-sepeda" src="./js/script-7.js"></script>
+<script id="lalu-lintas" src="./js/script-8.js"></script>
+<script id="warga-trotoar" src="./js/script-9.js"></script>
+<script id="perbaikan-304" src="./js/script-10.js"></script>
+<script id="lahan-luas" src="./js/script-11.js"></script>
+<script id="jalur-alternatif" src="./js/script-12.js"></script>
+<script id="jalan-pintas" src="./js/script-13.js"></script>
+<script id="perbaikan-305" src="./js/script-14.js"></script>
+<script id="v306-inti" src="./js/script-15.js"></script>
+<script id="v306-dunia" src="./js/script-16.js"></script>
+<script id="v306-usaha" src="./js/script-17.js"></script>
+<script id="v307-dunia" src="./js/script-18.js"></script>
+<script id="v307-kampung" src="./js/script-19.js"></script>
+<script id="v307-pangkalan" src="./js/script-20.js"></script>
+<script id="v311" src="./js/script-21.js"></script>
+<script id="v311ui" src="./js/script-22.js"></script>
+<script id="v312" src="./js/script-23.js"></script>
+<script id="v312event" src="./js/script-24.js"></script>
+<script id="v312ui" src="./js/script-25.js"></script>
+<script id="v313suara" src="./js/script-26.js"></script>
+<script id="v313burung" src="./js/script-27.js"></script>
+<script id="v313jalan" src="./js/script-28.js"></script>
+<script id="v313" src="./js/script-29.js"></script>
+<script id="v313lapor" src="./js/script-30.js"></script>
+
+<script id="v313ui" src="./js/script-31.js"></script>
+
+<script id="v313pilih" src="./js/script-32.js"></script>
+
+<script id="v314muat" src="./js/script-33.js"></script>
+
+<script id="v315" src="./js/script-34.js"></script>
+<script id="v316halus" src="./js/script-35.js"></script>
+<script id="v316malam" src="./js/script-36.js"></script>
+<script id="v316motor" src="./js/script-37.js"></script>
+
+
+<script id="v316kampung" src="./js/script-38.js"></script>
+<script id="v308" src="./js/script-39.js"></script>
+<script id="v309" src="./js/script-40.js"></script>
+<script id="jembatan-penyeberangan" src="./js/script-41.js"></script>
+<script id="v310" src="./js/script-42.js"></script>
+<script id="optimasi" src="./js/script-43.js"></script><script id="v315foto" src="./js/script-44.js"></script>
+
+
+<script id="v317perbaikan" src="./js/script-45.js"></script>
+
+<script id="v318depan" src="./js/script-46.js"></script>
+<script id="wm-module" src="./js/script-47.js"></script>
+<script id="topup-berlian" src="./js/script-48.js"></script>
+<script id="perbaikan-317" src="./js/script-49.js"></script>
+<script id="hp-lancar" src="./js/script-50.js"></script>
+<script id="pesanan-sms" src="./js/script-51.js"></script>
+<script src="./js/fullscreen.js"></script>
+</body>
+</html>
