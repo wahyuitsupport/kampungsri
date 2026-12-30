@@ -435,3 +435,24 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
 
 
 
+
+/* RAPIKAN BUTTON TEMAN */
+body.awal12 #ob,
+body.awal12 #u19snd {
+  height: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  line-height: 1 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin: 0 !important;
+}
+body.awal12 #u19snd {
+  width: 44px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  border-radius: 50% !important;
+}
