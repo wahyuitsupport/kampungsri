@@ -439,24 +439,32 @@ body.talk #eg17,body.cco #eg17,body.tu15 #eg17,body.buka12 #eg17,body.pop19 #eg1
 }
 
 
-/* FIX HP LANDSCAPE: Joystick (#jy) lebih besar & Baris tombol bawah (#zm) center */
-@media (max-height: 520px) and (orientation: landscape) {
+
+/* FIX HP LANDSCAPE & TABLET (OTOMATIS SEMUA DEVICE <= 1100px) */
+@media (max-width: 1100px) and (orientation: landscape) {
   #jy {
-    transform: scale(1.38) !important;
-    transform-origin: bottom left !important;
-    bottom: 18px !important;
-    left: 20px !important;
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    width: clamp(110px, 16vw, 150px) !important;
+    height: clamp(110px, 16vw, 150px) !important;
+    bottom: clamp(14px, 3vh, 26px) !important;
+    left: clamp(14px, 3vw, 28px) !important;
+    z-index: 60 !important;
   }
   #zm {
     position: fixed !important;
     left: 50% !important;
     right: auto !important;
-    bottom: 8px !important;
-    transform: translateX(-50%) scale(0.88) !important;
+    bottom: clamp(6px, 1.5vh, 14px) !important;
+    transform: translateX(-50%) scale(clamp(0.75, 0.9, 1)) !important;
     transform-origin: bottom center !important;
+    margin: 0 !important;
     width: max-content !important;
+    max-width: 65vw !important;
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
+    z-index: 50 !important;
   }
 }
