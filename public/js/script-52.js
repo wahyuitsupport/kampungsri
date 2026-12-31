@@ -129,7 +129,7 @@ async function muatInfo(){var now=Date.now(),ids=teman.filter(function(t){return
 async function muatTeman(){var r=await sb.rpc("daftar_teman");if(r.error)return false;teman=r.data||[];try{await Promise.race([muatInfo(),new Promise(function(z){setTimeout(z,3500)})])}catch(e){}return true}
 function avEl(sel,kelas,huruf,img){var d=E("div",null,kelas);if(img&&AVI.test(img)){var im=document.createElement("img");im.alt="";im.style.cssText="width:100%;height:100%;border-radius:50%;display:block;object-fit:cover";im.src=img;d.appendChild(im);d.className+=" pic";return d}if(sel&&window.avDraw16){try{var c=document.createElement("canvas");c.width=c.height=96;c.style.cssText="width:100%;height:100%;border-radius:50%;display:block";avDraw16(c,sel);d.appendChild(c);d.className+=" pic";return d}catch(e){}}d.textContent=huruf;return d}
 function infoBaris(lv,job){return "⭐ Lv "+(lv||"?")+" · 🎭 "+(job?(jobNama(job)||job):"Belum punya job")}
-async function masukSukses(nama){if(nama&&nama.trim())pakaiNama(nama);var r=await sb.rpc("profil_saya",{p_nama:U16.nm!="Pemain"?U16.nm:nama});if(r.error)throw r.error;aku=r.data;if(U16.nm=="Pemain"&&aku.nama!="Pemain")pakaiNama(aku.nama);await sb.realtime.setAuth();var ss=await sb.auth.getSession();token=(ss.data.session&&ss.data.session.access_token)||"";if(!VIS){if(S.on)try{simpan()}catch(e){}await sinkron()}await muatTeman()}
+async function masukSukses(nama){if(nama&&nama.trim())pakaiNama(nama);var r=await sb.rpc("profil_saya",{p_nama:U16.nm!="Pemain"?U16.nm:nama});if(r.error)throw r.error;aku=r.data;if(U16.nm=="Pemain"&&aku.nama!="Pemain")pakaiNama(aku.nama);await sb.realtime.setAuth();var ss=await sb.auth.getSession();token=(ss.data.session&&ss.data.session.access_token)||"";if(!VIS){if(S.on)try{simpan()}catch(e){}try{var ql=JSON.parse(localStorage.getItem("kbs_sync"));akunLain=!!(ql&&ql.u&&ql.u!=uid()&&ql.v)}catch(e){}lainMati=false;lainCek=0;await Promise.race([sinkronLain(),new Promise(function(z){setTimeout(z,4000)})]);await sinkron()}await muatTeman()}
 
 /* ---------- cadangan & tampilan kampung ---------- */
 function pakaiNama(n){U16.nm=String(n).trim().slice(0,14);try{localStorage.setItem("kbs_pname",U16.nm)}catch(e){}}
@@ -208,6 +208,35 @@ var tahan=0,lolos=false,nunggu=false;document.addEventListener("click",function(
  ev.stopImmediatePropagation();ev.preventDefault();if(nunggu)return;nunggu=true;pesan("☁️ Menyamakan progres…");
  (async function(){var t0=Date.now(),jeda=function(n){return new Promise(function(z){setTimeout(z,n)})};while((Date.now()<tahan||mengecek)&&Date.now()-t0<6000)await jeda(100);
   if(aku&&!konflik&&Date.now()-akhirCek>3000)await Promise.race([sinkron(),jeda(4000)]);nunggu=false;if(kunci||konflik)return;lolos=true;try{b.click()}finally{lolos=false}})()},true);
+/* DATA LAIN IKUT AKUN: foto profil, nama, karakter, bahasa, suara, penanda peta, dan lainnya (tabel data_lain).
+   Tiap data punya waktu ubah sendiri; yang terakhir diubah menang. Kualitas grafis dan ukuran tampilan sengaja tetap per perangkat. */
+var LAIN=["kbs_avimg","kbs_avsel","kbs_pname","kbs_gender19","kbs_glock19","kbs17_don","kbs19_seen","kbs_azan","kbs_cerita19","kbs_evp18","kbs_fs19","kbs_lampu","kbs_mzoom","kbs_pin16","kbs_qp16","kbs_set16","kbs_snd","kbs_snd19","kbs_snd2","kbs_snd3","kbs_tsnd19"],lainMati=false,lainSibuk=false,lainCek=0;
+function kunciLain(){return LAIN.concat("kbs_avk_"+URL_.replace(/^https?:..|[.].*$/g,"")+uid())}
+function sidikT(t){var a=5381;for(var i=0;i<t.length;i++)a=(a*33^t.charCodeAt(i))>>>0;return a.toString(36)+t.length}
+function metaLain(){try{var m=JSON.parse(localStorage.getItem("kbs_lain"));if(m&&m.u==uid())return m}catch(e){}return{u:uid(),k:{}}}
+function pasangLain(k,v){try{if(k=="kbs_avimg"){var im=new Image();im.onload=function(){AV16.img=im;try{avDraw16()}catch(e){}if(om.style.display!="none"&&aku&&!(document.activeElement&&/INPUT/.test(document.activeElement.tagName)))gambar()};im.src=v}
+  else if(k=="kbs_avsel"){AV16.sel=v;avDraw16()}
+  else if(k=="kbs_pname"&&v)U16.nm=v;
+  else if(k=="kbs_gender19"&&!S.on&&window.G19!==undefined){G19.g=v=="F"?"F":"M";G19.sw=0}
+  else if(k=="kbs_glock19"&&!S.on)G19.lk=v=="1"?1:0}catch(e){}}
+async function sinkronLain(){if(VIS||!aku||lainMati||lainSibuk||kunci||tabBeku())return;lainSibuk=true;
+ try{var id=uid(),m=metaLain(),baru=!Object.keys(m.k).length,ubah=false,n=Date.now(),L={};
+  kunciLain().forEach(function(k){var v=localStorage.getItem(k);if(v==null)return;var h=sidikT(v),q=m.k[k];L[k]={v:v,h:h,t:q?(q.h==h?q.t:n):0};if(!q||q.h!=h)ubah=true});
+  if(!ubah&&n-lainCek<15000){lainSibuk=false;return}
+  var r=await sb.from("data_lain").select("isi,updated_at").eq("owner",id).maybeSingle();
+  if(r.error){if(/does not exist|schema cache|could not find/i.test(r.error.message||"")){lainMati=true;console.warn("data_lain belum dipasang di server (jalankan 5_data_lain.sql)")}lainSibuk=false;return}
+  if(id!=uid()||kunci){lainSibuk=false;return}
+  lainCek=n;var o=(r.data&&r.data.isi)||{},kirim=!r.data,lain=akunLain;
+  kunciLain().forEach(function(k){var a=L[k],b=o[k];if(b&&typeof b.v!="string")b=null;
+   var fotoSini=a&&b&&!a.t&&k=="kbs_avsel"&&a.v=="img"&&b.v!="img"&&!lain;
+   if(b&&(!a||lain||(+b.t||0)>a.t||(!a.t&&!fotoSini&&b.v!=a.v))){if(!a||a.v!=b.v){try{SS.call(localStorage,k,b.v)}catch(e){return}pasangLain(k,b.v)}m.k[k]={h:sidikT(b.v),t:+b.t||1}}
+   else if(a){if(lain&&r.data&&!b&&/^kbs_av/.test(k)){SR.call(localStorage,k);delete m.k[k];if(k=="kbs_avsel")pasangLain(k,"p0");return}
+    var t=a.t||(fotoSini?n:1);m.k[k]={h:a.h,t:t};if(!b||b.v!=a.v){o[k]={v:a.v,t:t};kirim=true}}});
+  if(kirim){var w=await sb.from("data_lain").upsert({owner:id,isi:o,updated_at:new Date().toISOString()});if(w.error){lainSibuk=false;return}}
+  try{SS.call(localStorage,"kbs_lain",JSON.stringify(m))}catch(e){}
+ }catch(e){console.warn("data lain",e)}lainSibuk=false}
+setInterval(function(){if(!document.hidden)sinkronLain()},4000);
+
 /* HAMPIR LANGSUNG: kirim tiap 6 dtk dan seketika saat naik level; cek perubahan dari perangkat lain tiap 6 dtk (hanya membaca waktu versi). */
 var lvAkhir=0,ngintip=false;
 setInterval(function(){if(VIS||!aku||document.hidden||kunci||tabBeku())return;if(S.on&&!sesi&&cadanganOk){sesi=awanN+1;klaim=true}var naik=S.on&&lvAkhir&&S.lvx>lvAkhir;lvAkhir=S.on?S.lvx||1:0;if(naik){try{simpan()}catch(e){}cadangkan()}},1000);
