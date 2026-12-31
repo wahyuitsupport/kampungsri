@@ -544,6 +544,8 @@ body.cr19>*:not(#cv):not(#ct19):not(#mu14){visibility:hidden!important}body.cr19
 <script id="topup-berlian" src="./js/script-53.js"></script>
 <script id="perbaikan-317" src="./js/script-54.js"></script>
 <script id="hp-lancar" src="./js/script-55.js"></script>
+<script id="cek-versi">/* versi baru: halaman depan memuat ulang sendiri; saat bermain hanya diberi tahu */
+(function(){var V="933127037e",b=0,w=0;async function cek(){if(b||document.hidden)return;try{var j=await(await fetch("versi.json?"+Date.now(),{cache:"no-store"})).json();if(!j.kode||j.kode==V)return;var o=document.getElementById("om");if(typeof S!="undefined"&&!S.on){if(o&&o.style.display=="flex")return;if(sessionStorage.getItem("kbs_versi")==j.kode)return;sessionStorage.setItem("kbs_versi",j.kode);b=1;location.reload()}else if(!w){w=1;toast("🆕 Versi baru sudah ada. Simpan & keluar, nanti game memuat versi baru sendiri.",6000)}}catch(e){}}setInterval(cek,60000);setTimeout(cek,8000);document.addEventListener("visibilitychange",cek)})()</script>
 <link rel="stylesheet" href="./css/tampilan.css">
 <script id="layar-penuh">document.addEventListener("pointerdown",function(){var e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen)e.requestFullscreen().catch(function(){})},{once:true})</script>
 </body>

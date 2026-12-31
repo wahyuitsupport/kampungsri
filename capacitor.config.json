@@ -1,5 +1,10 @@
 {
   "appId": "com.kampungbusri.game",
   "appName": "Kampung Bu Sri 3D",
-  "webDir": "dist"
+  "webDir": "dist",
+  "server": {
+    "url": "https://kampungsri.vercel.app",
+    "androidScheme": "https",
+    "errorPath": "offline.html"
+  }
 }
