@@ -41,9 +41,15 @@ function cincin(ts){var c=!sibuk()&&E.L.length>1?E.L[E.i]:null;if(!c||!c.g||!c.g
 
 /* ---------- titik jalur "Ikuti": di atas permukaan jalan yang sebenarnya ---------- */
 var MX=70,TD=new THREE.InstancedMesh(new THREE.CircleGeometry(.27,14).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffd23a,transparent:true,opacity:.95,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),MX),M4=new THREE.Matrix4(),tp=0;TD.count=0;TD.visible=false;TD.frustumCulled=false;TD.renderOrder=5;TD.__h=1;sc.add(TD);window.TITIK17=TD;
-trail=function(){var n=performance.now();if(n-tp<60)return;tp=n;var P=S.fwP||[],p=pl.position,lx=p.x,lz=p.z,ca=1.1,k=0,i;for(i=0;i<TRL.length;i++)TRL[i].visible=false;
- for(i=S.fwI||0;i<P.length&&k<MX;i++){var w=P[i],dx=w[0]-lx,dz=w[1]-lz,l=Math.hypot(dx,dz),d=ca;while(d<l&&k<MX){var x=lx+dx*d/l,z=lz+dz*d/l,y=muka(x,z);try{y=Math.max(y,gnd9(x,z,p.y+.4))}catch(e){}M4.makeTranslation(x,y+.045,z);TD.setMatrixAt(k++,M4);d+=1.4}ca=d-l;lx=w[0];lz=w[1]}
- TD.count=k;TD.instanceMatrix.needsUpdate=true;TD.visible=k>0};
+var PJ=null,PS=null,TT=[];
+trail=function(){var P=S.fwP||[],p=pl.position,i,k;for(i=0;i<TRL.length;i++)TRL[i].visible=false;
+ if(P!==PJ){PJ=P;PS=[p.x,p.z];/* titik dihitung dari ujung tujuan, jadi letaknya tetap walau jalur dihitung ulang */
+  var B=[[p.x,p.z]].concat(P),L=[],s=0,mau=.7;for(i=B.length-1;i>0&&L.length<900;i--){var a=B[i],b=B[i-1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);while(mau<=s+l&&l>0){var u=(mau-s)/l;L.push([a[0]+dx*u,0,a[1]+dz*u,i]);mau+=1.4}s+=l}
+  TT=L.reverse();for(i=0;i<TT.length&&i<MX+40;i++)tinggi(TT[i]);tp=0}
+ var I=(S.fwI||0)+1,q=B0=P[S.fwI||0];k=0;var gx=q?q[0]-p.x:0,gz=q?q[1]-p.z:0,gl=Math.hypot(gx,gz)||1;
+ for(i=0;i<TT.length&&k<MX;i++){var t=TT[i];if(t[3]<I)continue;if(t[3]==I){var dx=t[0]-p.x,dz=t[2]-p.z;if((dx*gx+dz*gz)/gl<.95)continue}if(!t[4])tinggi(t);M4.makeTranslation(t[0],t[1],t[2]);TD.setMatrixAt(k++,M4)}
+ TD.count=k;TD.instanceMatrix.needsUpdate=true;TD.visible=k>0};var B0;
+function tinggi(t){var y=muka(t[0],t[2]);try{y=Math.max(y,gnd9(t[0],t[2],pl.position.y+.4))}catch(e){}t[1]=y+.045;t[4]=1}
 
 /* ---------- sungai: kaki berdiri di dasar yang dangkal, air setinggi betis ---------- */
 var SG=null;function sungaiG(){var P=SUNGAI16.S17;if(!P||!P.length)return null;var G={};P.forEach(function(s,i){var a=Math.floor((s.x-9)/6),b=Math.floor((s.x+9)/6),c=Math.floor((s.z-9)/6),d=Math.floor((s.z+9)/6);for(var x=a;x<=b;x++)for(var z=c;z<=d;z++)(G[x+","+z]=G[x+","+z]||[]).push(i)});return G}

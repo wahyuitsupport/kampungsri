@@ -52,7 +52,7 @@ function gabung(q){var L=q.L.filter(function(r){return!r.x&&!r.b&&!r.hot&&!beda(
  var i=0;while(i<L.length){var nv=0,ni=0,j=i;while(j<L.length){var g=L[j].o.geometry,c=g.attributes.position.count,e=g.index?g.index.count:c;if(nv&&nv+c>16000)break;nv+=c;ni+=e;j++}satu(q,L.slice(i,j),nv,ni);i=j;if(L.length-i>1&&performance.now()-now>9){work.push({k:q.k,root:q.root,own:q.own,L:L.slice(i)});return}}}
 function satu(q,L,nv,ni){if(L.length<2)return;A.ng++;A.nv+=nv;var m0=L[0].o.material,mr0=bahan(m0),uv=q.own&&mr0.tex,vc=q.own?!!m0.vertexColors:true;
  var P=new Float32Array(nv*3),Nn=new Int16Array(nv*4),C=vc?new Uint8Array(nv*4):null,U=uv?new Float32Array(nv*2):null,I=new Uint16Array(ni),v=0,ii=0,b={key:q.k,root:q.root,R:L,n:L.length,live:L.length,nv:nv};
- for(var a=0;a<L.length;a++){var r=L[a],o=r.o,g=o.geometry,at=g.attributes,p=at.position,n=at.normal,cl=at.color,u=at.uv,mm=o.material,mr=bahan(mm),e;matRel(o,q.root,M1);NM.getNormalMatrix(M1);e=M1.elements;var f=NM.elements,cnt=p.count;
+ for(var a=0;a<L.length;a++){var r=L[a],o=r.o,g=o.geometry,at=g.attributes,p=at.position,n=at.normal||(g.computeVertexNormals(),at.normal),cl=at.color,u=at.uv,mm=o.material,mr=bahan(mm),e;matRel(o,q.root,M1);NM.getNormalMatrix(M1);e=M1.elements;var f=NM.elements,cnt=p.count;
   var cr=mr.r,cg=mr.g,cb=mr.b,ucl=mm.vertexColors&&cl;
   for(var k=0;k<cnt;k++){var x=p.getX(k),y=p.getY(k),z=p.getZ(k),w=v+k;P[w*3]=e[0]*x+e[4]*y+e[8]*z+e[12];P[w*3+1]=e[1]*x+e[5]*y+e[9]*z+e[13];P[w*3+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
    x=n.getX(k);y=n.getY(k);z=n.getZ(k);if(n.normalized){var nd=n.array instanceof Int8Array?127:n.array instanceof Int16Array?32767:1;x/=nd;y/=nd;z/=nd}

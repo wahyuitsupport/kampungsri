@@ -1,0 +1,78 @@
+/* TAMPILAN TAMBAHAN KAMPUNG BU SRI (dulu di src/style.css).
+   Dimuat paling akhir, jadi selalu menang atas gaya bawaan game. Ubah ukuran joystick, bar tombol, dan posisi tombol di sini.
+   File ini TIDAK ditimpa saat memasang versi game baru. */
+
+/* FIX HP LANDSCAPE & TABLET (OTOMATIS SEMUA DEVICE <= 1100px) */
+@media (max-width: 1100px) and (orientation: landscape) {
+ #jy { touch-action: none !important; user-select: none !important; -webkit-user-select: none !important; width: clamp(110px, 16vw, 150px) !important; height: clamp(110px, 16vw, 150px) !important; bottom: clamp(14px, 3vh, 26px) !important; left: clamp(14px, 3vw, 28px) !important; z-index: 60 !important; }
+ #zm { position: fixed !important; left: 50% !important; right: auto !important; bottom: clamp(8px, 1.8vh, 16px) !important; transform: translateX(-50%) scale(1) !important; transform-origin: bottom center !important; width: max-content !important; max-width: 78vw !important; display: flex !important; justify-content: center !important; align-items: center !important; gap: 6px !important; z-index: 50 !important; }
+ #zm button { font-size: clamp(12px, 1.45vw, 15px) !important; padding: clamp(7px, 1.1vh, 11px) clamp(11px, 1.4vw, 16px) !important; min-height: 36px !important; white-space: nowrap !important; }
+}
+
+/* RAPIKAN BUTTON TEMAN */
+.at {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+}
+.at #ob,
+.at #u19snd {
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  line-height: 1 !important;
+}
+.at #u19snd {
+  width: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+}
+/* URUTAN TOMBOL HEADER */
+.at #u19snd { order: 1 !important; }
+.at #ob     { order: 2 !important; }
+.at .kc     { order: 3 !important; }
+
+/* RESPONSIF HP: JOYSTICK & BAR TOMBOL BAWAH */
+@media (max-width: 950px), (max-height: 520px) {
+  #jy {
+    width: 98px !important;
+    height: 98px !important;
+    left: 16px !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 48px) !important;
+    transform: none !important;
+  }
+  #kn {
+    width: 36px !important;
+    height: 36px !important;
+    left: 31px !important;
+    top: 31px !important;
+  }
+  #zm {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 6px) !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    width: max-content !important;
+    max-width: 96vw !important;
+    z-index: 25 !important;
+  }
+  #zm button {
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+}

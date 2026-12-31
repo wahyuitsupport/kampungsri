@@ -1,44 +1,55 @@
 
-/* ===== LALU LINTAS: angkot selalu di jalan, tidak saling kunci, info macet hanya untuk antrean nyata ===== */
-var LLN302={kunci:0};
+/* ===== PENGENDARA SEPEDA: duduk di sadel, tangan di setang, kaki berlutut mengayuh pedal =====
+   Berlaku untuk sepeda warga, sepeda komplek, sepeda santai, dan tukang becak. Rute dan kecepatan tidak diubah.
+   Fitur baru: panggil SPD301.pasang(g) untuk grup sepeda yang berisi 1 orang (roda di z -.55 dan .55). */
+var SPD301={L:[],n:0};
 (function(){
-function kini(){return S.day*24+S.h}
-function jarakPl(a){return Math.hypot(pl.position.x-a.x,pl.position.z-a.z)}
-/* 1. "jalur alternatif" lama (memotong lewat halaman dan warung) dimatikan langsung di abMkDet278; pindah posisi abSkip272 hanya bila jauh dari pemain. */
-/* 2. angkot B/C yang berhenti tetap dihitung kendaraan (dulu dianggap pejalan kaki, sehingga kendaraan lain menunggu di zebra) */
-var bp=blk12prep;blk12prep=function(){var r=bp.apply(this,arguments);for(var i=0;i<BL12.length;i++){var b=BL12[i];if(!b.v&&(AB266.V.indexOf(b.o)>=0||AC266.V.indexOf(b.o)>=0))b.v=1}
- try{if(SY10.on&&SY10.g&&SY10.g.visible&&!BL12.some(function(b){return b.o===SY10}))BL12.push({x:SY10.g.position.x,z:SY10.g.position.z,r:.8,v:1,o:SY10})}catch(e){}return r};
-/* 3. motor warga hanya menyalip di jalan lurus dan lajur lawan kosong */
-function lurus(x,z){return Math.abs(z-4)<4&&Math.abs(x)>14&&x<92&&x>-97||Math.abs(x)<4&&z>16&&z<86}
-LLN302.pelan=function(o){return pelan(o)};LLN302.boleh=function(o,x,z,ry){if(!lurus(x,z))return false;var fx=Math.sin(ry),fz=Math.cos(ry);return !BL12.some(function(b){if(b.o===o)return false;var rx=b.x-x,rz=b.z-z,f=rx*fx+rz*fz,l=rx*fz-rz*fx;return f>-7&&f<50&&l<-1.2&&l>-4.8})};
-var ea=eaAvoid19;eaAvoid19=function(v,dt){var g=v.g,p=g.position;if(v.ov){if(!lurus(p.x,p.z))v.ov=0}else if((v.bw||0)>4.4&&!LLN302.boleh(v,p.x,p.z,g.rotation.y))v.bw=4.3;return ea.apply(this,arguments)};
-/* angkot B/C: menyalip tukang sayur, sepeda, dan becak lewat sisi tengah jalan (dulu tidak bisa menyalip) */
-function pelan(o){return o===SY10||VEH.indexOf(o)>=0||(o&&o.g&&o.g._spd)}
-var ba=blkAhead12;blkAhead12=function(x,z,ry,L,Wd,self){if(self&&self.lb302&&Math.abs(self.lo)>.4&&x===self.x&&z===self.z){x+=Math.cos(ry)*self.lo;z-=Math.sin(ry)*self.lo}return ba.call(this,x,z,ry,L,Wd,self)};
-function salip(dt){[AB266,AC266].forEach(function(A){A.V.forEach(function(a){if(!a.on||!a.g.visible){a.lo=0;a.lb302=0;return}
- var fx=Math.sin(a.ry),fz=Math.cos(a.ry),ln=lurus(a.x,a.z)&&(Math.abs(fx)>.97||Math.abs(fz)>.97),T=a.sl302;
- if(T){var g=T.g,f=(g.position.x-a.x)*fx+(g.position.z-a.z)*fz;if(!g.visible||f<-5.5||f>16||!ln||a.mode!=0){a.sl302=null;a.st302=0}}
- else if(ln&&a.mode==0){var b=null;BL12.forEach(function(q){if(q.o===a||!pelan(q.o))return;var rx=q.x-a.x,rz=q.z-a.z,f=rx*fx+rz*fz;if(f>1&&f<11&&Math.abs(rx*fz-rz*fx)<1.6)b=q.o});a.st302=b?(a.st302||0)+dt:0;if(b&&a.st302>1.2&&LLN302.boleh(a,a.x,a.z,a.ry))a.sl302=b}
- var tg=a.sl302?-3.1:0;a.lo=(a.lo||0)+(tg-(a.lo||0))*Math.min(1,dt*1.7);if(!tg&&Math.abs(a.lo)<.04)a.lo=0;a.lb302=1;if(a.lo){a.g.position.x=a.x+Math.cos(a.ry)*a.lo;a.g.position.z=a.z-Math.sin(a.ry)*a.lo}})})}
-var cd=cdTick12;cdTick12=function(dt,ts){var r=cd.apply(this,arguments);try{if(S.on)salip(dt)}catch(e){errOnce("salip302",e)}return r};
-/* 4. dua kendaraan atau lebih yang saling menunggu: satu dipersilakan jalan dulu */
-function semua(){var L=[];function t(o,k){if(o&&o.g&&o.g.visible&&o.g.parent)L.push({o:o,k:k,x:o.g.position.x,z:o.g.position.z,ry:o.g.rotation.y})}
- AK12.forEach(function(a){if(a.on)t(a,"a")});AB266.V.forEach(function(a){if(a.on)t(a,"a")});AC266.V.forEach(function(a){if(a.on)t(a,"a")});EA.V.forEach(function(v){if(v.act)t(v,"e")});VH.L.forEach(function(v){if(v.st!="P"&&v.st!="A")t(v,"v")});return L}
-function berhenti(o){return o.mode==1||o.mode==2||o.hold>0||o.sv}
-function tunggu(o){return o.lm&&performance.now()-o.lm<3000}
-var TT=0,D=new WeakMap();
-function pantau(dt){TT+=dt;if(TT<.5)return;var st=TT;TT=0;var L=semua(),m=new Map();
- L.forEach(function(v){var q=D.get(v.o);if(!q)D.set(v.o,q={x:v.x,z:v.z,t:0});if(Math.hypot(v.x-q.x,v.z-q.z)>.35||berhenti(v.o)||tunggu(v.o)||sibuk282()){q.x=v.x;q.z=v.z;q.t=0}else q.t+=st;v.t=q.t;v.o.dm302=q.t});
- L.forEach(function(v){if(v.t<3)return;var fx=Math.sin(v.ry),fz=Math.cos(v.ry),b=null,bf=10;L.forEach(function(w){if(w===v)return;var rx=w.x-v.x,rz=w.z-v.z,f=rx*fx+rz*fz,l=Math.abs(rx*fz-rz*fx);if(f>-.8&&f<bf&&l<2.4){b=w;bf=f}});m.set(v,b)});
- L.forEach(function(v){if(v.t<4)return;var w=v,C=[v],i;for(i=0;i<8;i++){w=m.get(w);if(!w||w.t<3)return;if(w===v)break;if(C.indexOf(w)>=0)return;C.push(w)}if(w!==v)return;
-  var p=C.reduce(function(a,b){return b.t>a.t+.4||(Math.abs(b.t-a.t)<=.4&&b.o.g.id<a.o.g.id)?b:a});if(p.o.lw302>performance.now())return;p.o.vhI=kini()+4.5/90;p.o.lw302=performance.now()+4500;if(AK12.indexOf(p.o)>=0)p.o.gh=4;p.o.bw=Math.max(p.o.bw||0,p.k=="a"?14.5:0);LLN302.kunci++})}
-/* 5. info macet: minimal 3 kendaraan antre 12 detik, atau 2 kendaraan 30 detik. Lampu merah, giliran, halte, dan zebra tidak dihitung. */
-jmTick265=function(dt){pantau(dt);JM265.ts+=dt;if(JM265.ts<2)return;var step=JM265.ts;JM265.ts=0;JM265.tn+=step;var n=[],lama=[],i;for(i=0;i<JZ265.length;i++){n.push(0);lama.push(0)}
- semua().forEach(function(v){var t=v.o.dm302||0;if(t>=12){var z=jmZone265(v.x,v.z);if(z>=0){n[z]++;if(t>=30)lama[z]++}}if(v.k=="e"&&t>=34&&jarakPl(v)>60){v.o.act=0;v.o.g.visible=false;v.o.wt=30;D.delete(v.o)}});
- for(i=0;i<JZ265.length;i++){var s=JM265.st[i]||(JM265.st[i]={on:0,t:0,n:0,last:-999});if(n[i]>=3||lama[i]>=2){s.t=JM265.tn;s.n=n[i];if(!s.on){s.on=1;if(JM265.tn-s.last>120&&JM265.tn-JM265.last>6&&S.on){s.last=JM265.last=JM265.tn;try{toast("🚦 "+t16("Macet di ","Traffic jam at ")+t16(JZ265[i][0],JZ265[i][1])+" · "+n[i]+" "+t16("kendaraan antre","vehicles queued"),3200)}catch(e){}}}}else if(s.on&&JM265.tn-s.t>4)s.on=0}
- jmChip265()};
-/* 6. pilihan lampu 2 arah / 4 arah di Pengaturan */
-var hs=hudSet19;hudSet19=function(el,bt,wide){hs.apply(this,arguments);try{var n=+localStorage.getItem("kbs_lampu")==4?4:2;wide(el("p","<b>🚦 "+t16("Lampu merah simpang 4","Junction traffic lights")+"</b><br><small>"+t16("Sekarang: ","Now: ")+n+t16(" arah. Game dimuat ulang saat diganti, progres disimpan dulu."," phases. The game saves and reloads when changed.")+"</small>"));var r=el("div","");r.className="row";r.style.gridColumn="1/-1";
- [2,4].forEach(function(k){bt((k==n?"✅ ":"")+k+t16(" arah"," phases"),function(){if(k==n)return;try{simpan();localStorage.setItem("kbs_lampu",k)}catch(e){}location.reload()},r,true)})}catch(e){errOnce("lampu302",e)}};
+var L1=.365,L2=.365,PR=.11,UP=new THREE.Vector3(0,1,0),MF=null;
+function gabung(par,A){var P=[],N=[],C=[],I=[],v=new THREE.Vector3(),c=new THREE.Color();A.forEach(function(q){var g=q[0],a=g.attributes.position,n=g.attributes.normal,b=P.length/3;c.set(q[1]);for(var i=0;i<a.count;i++){v.fromBufferAttribute(a,i);P.push(v.x,v.y,v.z);v.fromBufferAttribute(n,i);N.push(v.x,v.y,v.z);C.push(c.r,c.g,c.b)}for(i=0;i<g.index.count;i++)I.push(b+g.index.getX(i));g.dispose()});
+ var r=new THREE.BufferGeometry();r.setAttribute("position",new THREE.Float32BufferAttribute(P,3));r.setAttribute("normal",new THREE.Float32BufferAttribute(N,3));r.setAttribute("color",new THREE.Float32BufferAttribute(C,3));r.setIndex(I);
+ var m=new THREE.Mesh(r,MF=MF||new THREE.MeshLambertMaterial({vertexColors:true}));m.castShadow=true;par.add(m);return m}
+function pipa(a,b,r,c){var A=new THREE.Vector3(a[0],a[1],a[2]),B=new THREE.Vector3(b[0],b[1],b[2]),d=B.clone().sub(A),l=d.length(),g=new THREE.CylinderGeometry(r,r,l,8);g.applyMatrix4(new THREE.Matrix4().compose(A.add(B).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,d.normalize()),new THREE.Vector3(1,1,1)));return[g,c]}
+function kotak(w,h,d,x,y,z,c){var g=new THREE.BoxGeometry(w,h,d);g.translate(x,y,z);return[g,c]}
+function kaki(g,x,hy,hz,celana,sepatu,sol,sc_,kurus){var T=new THREE.Group(),K=new THREE.Group(),F=new THREE.Group();T.position.set(x,hy,hz);K.position.y=-L1;F.position.y=-L2;g.add(T);T.add(K);K.add(F);
+ var r=kurus?.082:.112;tab(T,r*1.08,r*.95,L1,celana,0,-L1/2,0,1.07);bola(K,r*.97,celana,0,0,0,1,1,1);tab(K,r*.93,r*.8,L2,celana,0,-L2/2,0,1.07);
+ bola(F,.115*sc_,sepatu,0,-.01,.05,1,.72,1.42,1.1);bola(F,.12*sc_,sol,0,-.05,.05,1.03,.3,1.45);return{T:T,K:K,F:F}}
+function warna(m,d){try{return m.material.color.getHex()}catch(e){return d}}
+function pasang(g,becak){if(g._spd!=null)return;var R=g.children.filter(function(c){return c.armL&&c.legL});g._spd=0;if(!R.length)return;
+ var rd=R[0];if(becak)rd=R.reduce(function(a,b){return b.position.z<a.position.z?b:a});else R.slice(1).forEach(function(x){g.remove(x)});
+ var s=rd.scale.x,HY=.99,HZ=becak?-.5:-.25,BB=becak?[.34,-.17]:[.34,.02],i;
+ /* rangka lama diganti; warna aslinya dipakai lagi */
+ var cat=0x2f7fd0,bar=g.children.filter(function(c){return c.isMesh&&c.geometry.type=="BoxGeometry"});
+ if(becak)bar.forEach(function(c){var p=c.position;if(Math.abs(p.x)<.01&&p.z<.01&&(p.y>.85||p.z<-.35))g.remove(c)});
+ else{if(bar[0])cat=warna(bar[0],cat);bar.forEach(function(c){g.remove(c)})}
+ rd.rotation.set(.1,0,0);rd.position.set(0,HY-.66*s*Math.cos(.1),HZ-.66*s*Math.sin(.1));
+ /* warna celana dan sepatu; rok panjang diganti celana supaya bisa mengayuh */
+ var k0=rd.legL.children,cl=warna(k0[0],0x34384a),kurus=!!rd.fem,rok=null,sp=0xc8202e,so=0xffffff,B0=[];k0.forEach(function(m){if(m.isMesh&&m.geometry.type=="SphereGeometry")B0.push(m)});if(B0[0])sp=warna(B0[0],sp);if(B0[1])so=warna(B0[1],so);
+ rd.children.forEach(function(c){if(c.isMesh&&c.material&&c.material.map===TEX.batik)rok=c});if(rok){cl=new THREE.Color(warna(rok,0x5a4a6a)).multiplyScalar(.5).getHex();kurus=false;rok.visible=false;tab(rd,.262,.25,.12,cl,0,.6,0)}
+ rd.legL.visible=rd.legR.visible=false;
+ var kk=[kaki(g,-.125*s,HY,HZ,cl,sp,so,s,kurus),kaki(g,.125*s,HY,HZ,cl,sp,so,s,kurus)];
+ /* setang diletakkan tepat di ujung tangan */
+ g.updateMatrixWorld(true);var J=[],inv=new THREE.Matrix4().copy(g.matrixWorld).invert();
+ [rd.armL,rd.armR].forEach(function(a,i){var q=i?1:-1,d=new THREE.Vector3(-q*.12,-.62,.78).normalize(),h=new THREE.Vector3(q*.085,-.495,0);a.rotation.set(0,0,0);a.quaternion.setFromUnitVectors(h.clone().normalize(),d);a.updateMatrixWorld(true);J.push(h.applyMatrix4(a.matrixWorld).applyMatrix4(inv))});
+ var gy=(J[0].y+J[1].y)/2-.035,gz=(J[0].z+J[1].z)/2+.155,A=[],hx=becak?0:.44,by=BB[0],bz=BB[1],hit=0x222222,pk=0xb8bcc2;
+ if(becak){A.push(pipa([0,.62,HZ+.02],[0,.9,HZ],.026,0x333333),pipa([0,.62,.12],[0,gy,gz+.12],.026,0x333333),pipa([0,by,bz],[0,.62,bz],.026,0x333333),pipa([0,by,bz],[0,.36,-.6],.018,0x333333))}
+ else{A.push(pipa([0,by,bz],[0,.88,-.25],.026,cat),pipa([0,by,bz],[0,.74,.45],.028,cat),pipa([0,.66,-.155],[0,.86,.425],.024,cat),pipa([0,.7,.46],[0,.95,.4],.032,cat),pipa([0,.95,.4],[0,gy,gz+.13],.02,pk));
+  [-.06,.06].forEach(function(x){A.push(pipa([x,by,bz],[x,.36,-.55],.015,cat),pipa([x,.36,-.55],[x*.4,.78,-.21],.013,cat),pipa([x,.36,.55],[x,.74,.455],.018,cat))});A.push(kotak(.15,.035,.07,0,.74,.455,cat),kotak(.17,.02,.34,0,.76,-.57,hit),pipa([-.06,.36,-.6],[-.06,.76,-.68],.01,hit),pipa([.06,.36,-.6],[.06,.76,-.68],.01,hit))}
+ A.push(kotak(.2,.06,.17,0,.905,HZ-.07,hit),kotak(.1,.05,.18,0,.905,HZ+.08,hit));
+ J.forEach(function(j,i){var x=i?Math.abs(j.x):-Math.abs(j.x);A.push(pipa([0,gy,gz+.13],[x*.8,gy,gz+.1],.017,pk),pipa([x*.8,gy,gz+.1],[x,gy,gz-.0],.017,pk),pipa([x,gy,gz+.03],[x*1.03,gy-.005,gz-.1],.027,hit))});
+ gabung(g,A);
+ /* pedal */
+ var E=new THREE.Group();E.position.set(0,by,bz);g.add(E);var pd=[];gabung(E,[pipa([.045,0,0],[.06,0,0],.085,0x55585e),pipa([-.075,0,0],[-.075,-PR,0],.013,pk),pipa([.075,0,0],[.075,PR,0],.013,pk)]);
+ [-1,1].forEach(function(q){var m=gabung(g,[kotak(.1,.022,.1,0,0,0,hit)]);m.castShadow=false;pd.push(m)});
+ var o={g:g,E:E,pd:pd,kk:kk,s:s,hy:HY,hz:HZ,by:by,bz:bz,a:Math.random()*6,x:g.position.x,z:g.position.z,wh:becak?[]:g.children.filter(function(c){return c.isGroup&&c!==E&&!c.armL&&Math.abs(Math.abs(c.position.z)-.55)<.02&&c.position.y<.4&&c.children.length>2}),r0:null};
+ g._spd=1;SPD301.L.push(o);SPD301.n++;kayuh(o)}
+function kayuh(o){o.E.rotation.x=o.a;[0,1].forEach(function(i){var q=i?1:-1,t=o.a+(i?0:Math.PI),py=o.by+Math.cos(t)*PR,pz=o.bz+Math.sin(t)*PR,k=o.kk[i];o.pd[i].position.set(q*.135*Math.min(1,o.s+.05),py,pz);
+  var ay=py+.075*o.s+.012,az=pz-.045,dy=ay-o.hy,dz=az-o.hz,d=Math.min(L1+L2-.002,Math.hypot(dy,dz)),ph=Math.atan2(dz,-dy),A=Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d)))),th=ph+A,ky=-Math.cos(th)*L1,kz=Math.sin(th)*L1,ps=Math.atan2(dz-kz,-(dy-ky));k.T.rotation.x=-th;k.K.rotation.x=th-ps;k.F.rotation.x=ps})}
+var T=0;
+function tick(dt){T-=dt;if(T<=0){T=1;VEH.forEach(function(v){pasang(v.g,v.k=="b")});KB8.forEach(function(v){pasang(v.g)});EA.V.forEach(function(v){if(v.g._spd==null&&v.k=="m")v.g.rd?v.g._spd=0:pasang(v.g)});KV12.forEach(function(v,i){if(v.g._spd==null){if(v.g.children.filter(function(c){return c.armL}).length==2)pasang(v.g);else v.g._spd=0}})}
+ SPD301.L.forEach(function(o){var g=o.g,x=g.position.x,z=g.position.z,d=Math.hypot(x-o.x,z-o.z);o.x=x;o.z=z;if(!g.visible||d>3||Math.hypot(x-pl.position.x,z-pl.position.z)>90)return;
+  if(o.wh.length){var r=o.wh[0].rotation.x;if(o.r0===r&&d>1e-4)o.wh.forEach(function(w){w.rotation.x+=d/.35});o.r0=o.wh[0].rotation.x}
+  if(d>1e-4){o.a=(o.a+Math.min(d,.6)/.35*.42)%(Math.PI*2);kayuh(o)}})}
+var u0=upd;upd=function(dt,ts){var r=u0.apply(this,arguments);try{tick(dt)}catch(e){errOnce("spd301",e)}return r};
+SPD301.pasang=pasang;SPD301.kayuh=kayuh;
 })();
 

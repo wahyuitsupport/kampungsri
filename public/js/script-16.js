@@ -1,58 +1,77 @@
 
-/* ===== V306: roda dan kaki pas di permukaan jalan, garis jalan terang malam hari, zebra cross, CCTV, Natal, halte baru ===== */
+/* ===== V306: dasar bersama. S.d306 = data tersimpan (pendapatan angkot, pajak, misi pangkalan, lampu) ===== */
+var V306={};
 (function(){
-/* ---------- tinggi permukaan ---------- */
-var BS=new WeakMap(),B3=new THREE.Box3(),KD=[],tk=0,_y=[];window.NAIK306=function(){naik()};
-function dasar(g){if(window.DASAR16)return DASAR16(g);var b=BS.get(g);if(b!=null)return b;var m=1e9,sx=g.rotation.x,sz=g.rotation.z;g.updateMatrixWorld(true);g.traverse(function(o){if(!o.isMesh||!o.geometry||/Plane|Circle|Ring|Cone/.test(o.geometry.type)||o.material&&o.material.transparent)return;for(var p=o,v=1;p&&p!==g.parent;p=p.parent)if(p!==g&&!p.visible)v=0;if(!v)return;B3.setFromObject(o);if(!B3.isEmpty())m=Math.min(m,B3.min.y)});b=m>1e8?0:m-g.position.y;if(Math.abs(b)>.6)b=0;BS.set(g,b);return b}
-function kendaraan(){var L=[];function t(g){if(g&&g.isObject3D&&L.indexOf(g)<0)L.push(g)}function e(f){try{f()}catch(x){}}
- e(function(){VEH.forEach(function(v){t(v.g)})});e(function(){KV12.forEach(function(v){t(v.g)})});e(function(){MT12.forEach(function(v){t(v.g)})});e(function(){EA.V.forEach(function(v){t(v.g)});if(EA.ce)t(EA.ce.g)});e(function(){S.cr.forEach(function(v){t(v.g)})});e(function(){VH.L.forEach(function(v){t(v.g)})});e(function(){t(TPS8.truck)});e(function(){t(SY10.g)});e(function(){KB8.forEach(function(v){t(v.g)})});e(function(){semuaAk283().forEach(function(a){t(a.g)})});e(function(){SF278.G.forEach(function(G){t(G.sh.g)})});e(function(){if(BV10&&BV10.v)t(BV10.v.g||BV10.v)});return L}
-V306.kendaraan=kendaraan;
-var MK=new WeakMap();function muka(g,p){var m=MK.get(g);if(!m)MK.set(g,m={x:1e9,z:0,y:0});var a=p.x-m.x,b=p.z-m.z;if(a*a+b*b>.04){m.x=p.x;m.z=p.z;m.y=PTS3.muka(p.x,p.z)}return m.y}
-function naik(){var i,g,p,y,X=pl.position.x,Z=pl.position.z;_y.length=0;if(PTS3.ok!==1)return;var n=performance.now();if(n-tk>400||n<tk){tk=n;KD=kendaraan()}
- for(i=0;i<KD.length;i++){g=KD[i];if(!g.visible||g.parent!==sc)continue;p=g.position;if(Math.abs(p.x-X)>120||Math.abs(p.z-Z)>120||p.y>.5)continue;y=muka(g,p);if(!y)continue;_y.push(g,p.y);p.y=y-dasar(g)}
- var C=PTS3.orang();for(i=0;i<C.length;i++){g=C[i];p=g.position;if(!g.visible||g.parent!==sc||Math.abs(p.x-X)>60||Math.abs(p.z-Z)>60||p.y<-.05||g.legL.rotation.x<-1)continue;if(p.y>.16){if(g!==pl&&window.JPO307&&JPO307.dekat(p.x,p.z)&&p.y<6){var h8=JPO307.warga(g,p.x,p.z);if(h8<=.25)continue}else continue}y=muka(g,p);if(window.JPO307){var y7=JPO307.warga(g,p.x,p.z);if(y7>y)y=y7}if(y>p.y+.01||p.y>.16&&y>.25){_y.push(g,p.y);p.y=y}}
- if(S.vOn&&VMS&&VMS.visible){var b=BS.get(VMS);if(b==null){VMS.position.y=0;pl.updateMatrixWorld(true);b=1e9;VMS.traverse(function(o){if(o.isMesh&&!(o.material&&o.material.transparent)){B3.setFromObject(o);b=Math.min(b,B3.min.y)}});b-=pl.position.y;if(Math.abs(b)>.6)b=0;BS.set(VMS,b)}VMS.position.y=-b}}
-(function(){var q=R.render;R.render=function(s,c){if(s!==sc)return q.call(this,s,c);if(S.on)try{dudukSapu307()}catch(e){errOnce("dk307",e)}if(!(window.HALUS16&&HALUS16.on))try{naik()}catch(e){errOnce("y306",e)}try{return q.apply(this,arguments)}finally{for(var i=0;i<_y.length;i+=2)_y[i].position.y=_y[i+1]}}})();
-/* ---------- zebra cross ---------- */
-V306.zebra=[[0,-1.5,1],[0,9.5,1],[-5.6,4,1],[5.6,4,1],[-24.5,4,2],[47,4],[72.5,4,2],[0,42.5,2],[0,-52],[33,65.71],[36.6,13],[63.2,13],[86.3,-4.5],[170.5,64]].map(function(z){var d=PTS3.dekat(z[0],z[1]),n=PTS3.pusat(z[0],z[1]);if(z[2]){n=[z[0],z[1]];d=z[0]?[0,0,1,0]:[0,0,0,1]}return{x:n[0],z:n[1],tx:d[2],tz:d[3],a:Math.atan2(d[2],d[3]),w:3.1,h:z[2]===1?.95:1.25,d6:1,g:new THREE.Object3D()}});
-V306.zebra.forEach(function(z){ZB19.L.push(z)});
-PTS3.zebra=V306.zebra;
-/* ---------- garis jalan: tetap terlihat malam hari ---------- */
-var gl=-1;function garis(){var n=isNight()||S.h<6?1:0;if(n===gl||!PTS3.garis)return;gl=n;PTS3.garis.forEach(function(m){if(m.material.emissive){m.material.emissive.setHex(n?0x6a675f:0);m.renderOrder=4}})}
-/* ---------- papan nama pangkalan menyala ---------- */
-function papan(){var n=isNight()||S.h<6?1:0;if(!DPA297.g||DPA297.pn6===n)return;DPA297.pn6=n;[DPA297.nama,DPA297.g.children.filter(function(c){return c.name=="Depot_Signs"})[0]].forEach(function(m){if(!m)return;var t=m.material;if(t.map&&!t.emissiveMap){t.emissiveMap=t.map;t.needsUpdate=true}t.emissive.setHex(n?0xffffff:0);t.emissiveIntensity=n?.95:0})}
-/* ---------- CCTV: letak tiang, arah kamera, dan nama kanal ---------- */
-var CC=[["Simpang 4 · Lampu Merah",[8.8,6.5,10.4],[-1,0,2.5]],["Pos Security",[13.5,3.6,9.8],[10.5,1,14],3.6],["Warung Kita",[19.75,5,-5.4],[11.5,1,-10]],["Warung Bu Sri",[-10.5,5,-2.4],[-14,1,-9]],["Warung Kopi",[-17,5,-2.6],[-24,1,-8]],["Balai Desa",[36.6,5.5,-3],[27,1,-10]],["Pasar Bu Tuti",[30.4,6,8.8],[23.5,1,17]],["TPS Desa",[-12,4.2,9.8],[-10,1,15],4.2],["Masjid Al-Ikhlas",[8.5,5.5,27.2],[22,1,39],5.5],
- ["Gerbang Desa",[55,6,-2.4],[62,2,9],6],["Bundaran Komplek & Tugu",[76.6,7,33.6],[88,1,44]],["Komplek",[93.7,7,57],[88,1,78]],["Taman Bermain",[104.5,5.4,53],[114,1,62]],
- ["Sekolah · Gerbang",[29.3,5,73.3],[34,0,66],5],["Sekolah · Lapangan",[37.1,5,89.2],[48,0,79],5],["Bundaran Sekolah",[8.6,6,108],[0,0,101]],["Jalan Lingkar Sekolah",[-42,5,97],[-32,0,111],5],["Jalan Belakang Sekolah",[70,6,127],[56,0,134]],
- ["Jalan Pasar",[45.5,5,29.5],[37,0,42]],["Jalan Bank",[79.8,5,-7.8],[86,0,-14],5],["Jalan Komplek Timur",[131,6,49.8],[145,0,42]],["Bundaran KOPDES",[116,6.5,11.6],[107,0,3]],["KOPDES Merah Putih",[139,5.2,10.8],[140,1,-8]],["MBG Dapur",[167,5.2,10.8],[167,1,-8]],["Toko Baju Mode Desa",[164,5.6,66],[162,1,57]],
- ["Pangkalan Angkot · Gerbang",[-54.5,6,8.9],[-64,1,14]],["Pangkalan Angkot · Parkir",[-98,6,12.6],[-80,0,30]],["Danau Kampung",[-43,5,62],[-58,0,76]],["Peternakan Sapi · Gerbang",[11,5.2,-54],[25,1,-58]],["Peternakan Sapi · Kandang",[31.9,5.2,-52.2],[26,0,-62],5.2],["Lereng Gunung",[-25,5.4,-92.5],[-31,1,-100.5]]];
-var LM={"Simpang 4 · Lampu Merah":"Perempatan Jalan Raya","Pos Security":"Pos Ronda","Bundaran Komplek & Tugu":"Bundaran & Tugu","Bundaran Sekolah":"Jalan Memutar ke Sekolah","Sekolah · Lapangan":"Sekolah · Halaman"};
-function bebasCC(x,z,me){if(window.TANAH308&&TANAH308(x,z)<.7)return false;if(PTS3.dalam(x,z))return false;var d=PTS3.dekat(x,z);if(d&&d[0]<5.7)return false;if(RC.some(function(r){return r!==me&&x>r[0]-.7&&x<r[2]+.7&&z>r[1]-.7&&z<r[3]+.7}))return false;return !cols.some(function(c){return c.r<9&&Math.hypot(c.x-x,c.z-z)<c.r+.6})}
-function cctv(){var A=[],G=[];try{cc15()}catch(e){}CC.forEach(function(c){var i=CCS.findIndex(function(q){return q[0]==c[0]||q[0]==LM[c[0]]||q[0]==c[0].split(" · ")[0]&&!A.some(function(a){return a===q})}),q,g,rc=null;
-  if(i>=0&&A.indexOf(CCS[i])<0){q=CCS[i];g=CCG[i];rc=RC.filter(function(r){return Math.abs(r[0]-(q[1][0]-.3))<.02&&Math.abs(r[1]-(q[1][2]-.3))<.02&&r[4]===3})[0]}else{q=[c[0],[0,5,0],[0,0,0]];g=new THREE.Group();cam10(g,c[1][1]);sc.add(g)}
-  var x=c[1][0],z=c[1][2],ok=c[3]||bebasCC(x,z,rc);for(var r=.8;r<9&&!ok;r+=.8)for(var a=0;a<12&&!ok;a++){var x2=c[1][0]+Math.cos(a*.524)*r,z2=c[1][2]+Math.sin(a*.524)*r;if(bebasCC(x2,z2,rc)){x=x2;z=z2;ok=1}}
-  var h=c[3]||q[1][1]||c[1][1];if(c[3]&&g){while(g.children.length)g.remove(g.children[0]);cam10(g,h)}q[0]=c[0];q[1]=[x,h,z];q[2]=c[2];g.position.set(x,0,z);g.rotation.y=Math.atan2(c[2][0]-x,c[2][2]-z);if(!rc){rc=[0,0,0,0,3];RC.push(rc)}rc[0]=x-.3;rc[1]=z-.3;rc[2]=x+.3;rc[3]=z+.3;A.push(q);G.push(g)});
- CCS.forEach(function(q,i){if(A.indexOf(q)<0){A.push(q);G.push(CCG[i])}});CCS.length=0;CCG.length=0;A.forEach(function(q){CCS.push(q)});G.forEach(function(g){CCG.push(g)});CC15=CCS.length;try{for(var k in CCYW)delete CCYW[k];for(k in CCPT)delete CCPT[k];for(k in CCZ)delete CCZ[k]}catch(e){}CCI=0;GRN=-1;rsCcRefresh19()}
-/* ---------- hiasan Natal: berjajar rapi per tempat, tidak di jalan dan trotoar ---------- */
-function natal(){var g=XM280.g;if(!g||g.r306||!DPA297.ok||!window.V311||!V311.siap)return;g.r306=1;V311.natal(g);GRN=-1;V306.natal=1}
-/* ---------- rumput di atas aspal dan trotoar ---------- */
-function injak(x,z){if(PTS3.dalam(x,z))return true;var d=PTS3.dekat(x,z);return!!(d&&d[0]<5.6)}
-var gb=grBad19;grBad19=function(x,z){return(PTS3.ok===1&&injak(x,z))||gb.apply(this,arguments)};
-/* ---------- halte: angkot A berhenti tepat di haltenya, ditambah halte baru ---------- */
-function halte(){try{cols.filter(function(c){return c.x>-68&&c.x<-55&&c.z>-6.5&&c.z<-1&&!c.h&&c.r>=.4}).forEach(function(c){treeCut19(c.x,c.z,c.r>=.9?5:2);var i=cols.indexOf(c);if(i>=0)cols.splice(i,1)});for(var q7=-66;q7<=-57;q7+=1.5)treeCut19(q7,-2.8,1.3)}catch(e){errOnce("hb307",e)}var P=route12(),i,k;for(k=0;k<4;k++){var H=SP12[k],o=SI12[k];if(!H||!H.h||o==null)continue;var q=ht12(H,0,4.95),b=-1,bd=1e9;for(i=0;i<P.length;i++){var d=Math.hypot(P[i][0]-q[0],P[i][1]-q[1]);if(d<bd&&(P[i][2]==null||i===o)){bd=d;b=i}}if(b>=0&&bd<3&&b!==o){P[o][2]=null;P[b][2]=k;SI12[k]=b}}
- [["Halte Pangkalan Angkot",-61.6,-2.4,0]].forEach(function(h){if(SP12.some(function(q){return q.nm==h[0]}))return;for(var dx=0;dx<=16;dx+=1)for(var s=-1;s<2;s+=2){var x=h[1]+dx*s,c=eaHCalc19(x,h[2]);if(x<-64.4||!c||!c.ok)continue;var H=eaHAdd19({x:c.x,z:c.z,ry:c.ry,nm:h[0],d:1,b6:1});if(H)return}console.warn("halte306",h[0])})}
-var hd=eaHDel19;eaHDel19=function(H){if(H&&H.ea&&H.ea.b6){toast(t16("Halte desa tidak bisa dihapus","Village stops cannot be removed"),2000);return false}return hd.apply(this,arguments)};
-/* ---------- tombol lampu kendaraan ---------- */
-var tb=null;function mati(){return !!V306.d().hl0}
-V306.lampuMati=function(){return !!(S.d306&&S.d306.hl0)};
-function ganti(){var d=V306.d();d.hl0=d.hl0?0:1;if(d.hl0&&S.sen)setSen(false);toast(d.hl0?"💡 "+t16("Lampu kendaraan dimatikan","Vehicle lights off"):"💡 "+t16("Lampu kendaraan menyala saat gelap","Vehicle lights on after dark"),1800);simpan();gaya()}
-function gaya(){if(tb){var t="💡 "+(V306.lampuMati()?t16("Lampu: MATI (K)","Lights: OFF (K)"):t16("Lampu: NYALA (K)","Lights: ON (K)"));if(tb._t!==t){tb._t=t;tb.textContent=t}}}
-function tombol(){if(!tb){tb=document.createElement("button");tb.id="lk306";tb.onclick=function(e){e.stopPropagation();ganti()};document.body.appendChild(tb);var st=document.createElement("style");st.textContent="#lk306{position:fixed;right:12px;z-index:7;display:none;padding:9px 14px;border-radius:16px;border:2px solid #fff;background:linear-gradient(#ffd75e,#e0a020);color:#3a2600;font:800 13px system-ui,sans-serif;box-shadow:0 4px 0 #9a6a10}#lk306:active{transform:translateY(3px);box-shadow:0 1px 0 #9a6a10}";document.head.appendChild(st);addEventListener("keydown",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.code=="KeyK"&&!e.repeat&&S.on&&S.vOn&&!S.pause&&!S.talk)ganti()})}
- var h=document.getElementById("hn10"),v=h&&h.style.display!="none"&&S.vOn&&S.on&&!S.pause&&!S.talk&&!S.zn&&!document.body.classList.contains("talk");tb.style.display=v?"block":"none";if(v){var r=h.getBoundingClientRect(),z=+getComputedStyle(document.body).zoom||1;tb.style.bottom=Math.round((innerHeight-r.top)/z+10)+"px";gaya()}}
-/* ---------- jalan sekali setelah semua siap, lalu ringan tiap 0,5 detik ---------- */
-var st=0,t=0,cd=cdTick12;cdTick12=function(dt,ts){var r=cd.apply(this,arguments);if(!S.on)return r;t+=dt;if(t<.5)return r;t=0;
- try{garis();papan();tombol()}catch(e){errOnce("gr306",e)}
- if(st==0&&PTS3.ok===1&&PTS3.lampu&&window.__cc19&&EH.cc&&DPA297.ok&&EH.loaded){st=1;try{halte()}catch(e){errOnce("ht306",e)}try{cctv()}catch(e){errOnce("cc306",e)}try{V306.semak=PTS3.semak()}catch(e){errOnce('sm306',e)}try{grApply19()}catch(e){}}
- if(st==1){try{natal()}catch(e){errOnce("nt306",e)}}return r};
+["rs19","kh","khq","khi","hlt","zeb","gdel","cf19","d306"].forEach(function(k){try{if(FD.indexOf(k)<0)FD.push(k)}catch(e){}});
+V306.d=function(){var d=S.d306=S.d306||{};d.ak=d.ak||{};d.pj=d.pj||{};d.pk=d.pk||{};return d};
+/* ---------- simpanan aman: cadangan bergilir, tab lama tidak boleh menimpa, pulihkan dari menu ---------- */
+var BK="kbs_cad306_",terakhir=0,saya=null,beku=0;
+function baca1(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function rumah(d){var n=0;try{n+=((d.rs19&&d.rs19.L)||[]).length}catch(e){}try{for(var k in(d.kh||{}))if(d.kh[k]>0&&+k<100)n++}catch(e){}return n}
+V306.rumah=rumah;rumah=function(d){var n=V306.rumah(d);try{n+=d.d306.rw.L.length}catch(e){}return n};V306.rumahS=rumah;
+function cadang(paksa){var d=baca1(KEY);if(!d||!d.at)return;var i,L=[];for(i=0;i<4;i++)L.push(baca1(BK+i));var baru=0;L.forEach(function(q){if(q&&q.at>baru)baru=q.at});if(!paksa&&Date.now()-baru<20*36e5)return;
+ /* yang paling banyak rumahnya tidak ikut terhapus */
+ var mx=-1,sim=-1;L.forEach(function(q,k){if(q&&rumah(q)>mx){mx=rumah(q);sim=k}});var t=-1,ta=1e18;L.forEach(function(q,k){if(!q){if(ta>-1){ta=-1;t=k}return}if(k===sim&&mx>rumah(d))return;if(q.at<ta){ta=q.at;t=k}});if(t<0)return;try{localStorage.setItem(BK+t,JSON.stringify(d))}catch(e){}}
+var sim0=simpan;simpan=function(){if(beku)return;try{var k=baca1(KEY);if(saya&&k&&k.at&&k.at>saya+1500){beku=1;toast("⚠️ "+t16("Game juga terbuka di tab lain. Tab ini berhenti menyimpan supaya simpananmu tidak tertimpa.","The game is open in another tab. This tab stops saving so your save is not overwritten."),7000);return}}catch(e){}
+ var r=sim0.apply(this,arguments);try{var q=baca1(KEY);if(q&&q.at)saya=q.at}catch(e){}return r};
+try{cadang(false)}catch(e){}
+V306.daftarSimpanan=function(){var o=[],ada={};function tambah(n,d){if(!d||!d.version||d.cash==null)return;var k=d.at+"_"+d.cash;if(ada[k])return;ada[k]=1;o.push({n:n,d:d})}
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k===KEY)continue;if(k.indexOf(KEY)==0||k.indexOf(BK)==0)tambah(k,baca1(k))}}catch(e){}try{tambah("sesi",JSON.parse(sessionStorage.getItem(KEY)))}catch(e){}
+ return o.sort(function(a,b){return(b.d.at||0)-(a.d.at||0)})};
+V306.pulihkan=function(d){try{cadang(true);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){return toast("⚠️ "+t16("Browser menolak menyimpan","Browser refused to save"),3000)}beku=1;try{S.on=0}catch(e){}toast("✅ "+t16("Simpanan dipulihkan, memuat ulang…","Save restored, reloading…"),2500);setTimeout(function(){location.reload()},900)};
+/* ambil rumahnya saja dari simpanan lain, progres sekarang tetap */
+V306.ambilRumah=function(d){var n=0,s=rsS19();((d.rs19&&d.rs19.L)||[]).forEach(function(L){if(s.L.length>=RS_MAX)return;var c=JSON.parse(JSON.stringify(L));if(s.L.some(function(q){return Math.hypot(q.x-c.x,q.z-c.z)<9}))return;c.id=++s.n;s.L.push(c);n++;try{if(c.st==0)rsLand19(c);else if(c.st==1){rsSite19(c);rsKarto19(c)}else rsHouse19(c)}catch(e){errOnce("ar306",e)}
+  if(d.kh&&L.id!=null)for(var k in d.kh)if(+k===100+L.id&&S.kh)S.kh[100+c.id]=d.kh[k]});for(var k in(d.kh||{}))if(+k<100&&d.kh[k]>0&&!((S.kh||{})[k]>0)){S.kh=S.kh||{};S.kh[k]=d.kh[k];n++;try{KH19.forEach(function(h){if(h.i==k)khBuild19(h)})}catch(e){}}
+ simpan();toast(n?"🏠 "+n+t16(" rumah dikembalikan"," house(s) restored"):t16("Tidak ada rumah yang bisa diambil","No house could be restored"),3200)};
+function tgl(t){try{return new Date(t).toLocaleString(G16.lang=="en"?"en-GB":"id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
+V306.menuSimpanan=function(){cp16("🛟 "+t16("Pulihkan simpanan","Restore a save"),function(el,bt){var d=el("div","");d.className="row";d.style.gridColumn="1/-1";bt("◀ "+t16("Pengaturan","Settings"),function(){set16()},d);
+ var L=V306.daftarSimpanan();function p(h){var q=el("p",h);q.style.gridColumn="1/-1";return q}
+ p("<small>"+t16("Cadangan dibuat otomatis sekali sehari di browser ini. Simpanan dari browser atau file game lain tidak terlihat di sini, pakai Ekspor di sana lalu Impor di sini.","Backups are made automatically once a day in this browser. Saves from another browser or game file are not visible here; use Export there and Import here.")+"</small>");
+ if(!L.length)p(t16("Belum ada cadangan di browser ini.","No backup in this browser yet."));
+ L.slice(0,8).forEach(function(q){var r=el("div","<b>"+tgl(q.d.at)+"</b><br><small>"+t16("Hari ","Day ")+(q.d.day||1)+" · Lv "+(q.d.lvx||1)+" · "+rp(q.d.cash||0)+" · 🏠 "+rumah(q.d)+"</small>");r.className="row";r.style.gridColumn="1/-1";var y=0,b=bt(t16("Pakai semua","Use all"),function(){if(!y){y=1;b.textContent=t16("Yakin? Ketuk lagi","Sure? Tap again");return}V306.pulihkan(q.d)},r);if(rumah(q.d))bt("🏠 "+t16("Ambil rumah saja","Take houses only"),function(){V306.ambilRumah(q.d)},r,true)})})};
+setInterval(function(){try{if(S.on&&!beku)cadang(false)}catch(e){}},6e5);
+/* ---------- rute di lajur jalan yang sebenarnya ---------- */
+function dij(a,b){var N=JLR.siapkan(),n=N.length,G=new Float32Array(n).fill(1e9),F=new Int32Array(n).fill(-1),H=[[0,a]];G[a]=0;while(H.length){var k=0,i;for(i=1;i<H.length;i++)if(H[i][0]<H[k][0])k=i;var e=H.splice(k,1)[0],u=e[1];if(u===b)break;if(e[0]>G[u]+.001)continue;for(i=0;i<N[u].e.length;i++){var w=N[u].e[i],g=e[0]+w[1];if(g<G[w[0]]){G[w[0]]=g;F[w[0]]=u;H.push([g,w[0]])}}}if(G[b]>1e8)return null;var P=[];for(k=b;k>=0;k=F[k])P.unshift(k);return P}
+function simpul(x,z,dx,dz){var N=JLR.siapkan(),b=-1,bd=1e9;for(var i=0;i<N.length;i++){var q=N[i],d=Math.hypot(q.x-x,q.z-z);if(dx!=null&&q.dx*dx+q.dz*dz<.5)d+=20;if(d<bd){bd=d;b=i}}return b}
+/* W: [x,z,arahx,arahz]; hasil garis halus. tutup=1 kembali ke awal */
+V306.rute=function(W,tutup){var N=JLR.siapkan(),I=W.map(function(w){return simpul(w[0],w[1],w[2],w[3])}),A=[],i;if(tutup)I.push(I[0]);for(i=1;i<I.length;i++){var p=dij(I[i-1],I[i]);if(!p)return null;A=A.concat(i>1?p.slice(1):p)}
+ var P=[];A.forEach(function(k,j){var y=N[k];if(j){var x=N[A[j-1]],cr=x.dx*y.dz-x.dz*y.dx;if(Math.abs(cr)>.35){var ex=y.x-x.x,ez=y.z-x.z,tm=(ex*y.dz-ez*y.dx)/cr;if(tm>.3&&tm<12){var px=x.x+x.dx*tm,pz=x.z+x.dz*tm;P.push([(px*3+(x.x+y.x)/2)/4,(pz*3+(x.z+y.z)/2)/4])}}}P.push([y.x,y.z])});
+ for(var u=0;u<2;u++){var B=[P[0]];for(i=0;i<P.length-1;i++){var a=P[i],b=P[i+1];B.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]])}B.push(P[P.length-1]);P=B}
+ var O=[P[0]];P.forEach(function(p){var l=O[O.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>1)O.push(p)});return O};
+/* putaran keliling kampung lewat semua jalan baru */
+var LP=null;V306.putaran=function(){if(LP)return LP;LP=[];[
+ [[20,2.45,1,0],[38,24,0,1],[20,67.25,-1,0],[-1.55,40,0,-1]],                              /* Jalan Pasar - Sekolah */
+ [[-1.55,-20,0,-1],[50,-30,1,0],[87.7,-10,0,1],[60,5.55,-1,0]],                                /* Jalan Bank - Sungai */
+ [[130,2.45,1,0],[183,22,0,1],[135,43,-1,0],[62,24,0,-1],[-50,5.55,-1,0],[-50,2.45,1,0]],  /* Jalan Komplek Timur - barat */
+ [[130,2.45,1,0],[125,136,-1,0],[-35,104,0,-1],[-1.55,50,0,-1]],                           /* belakang sekolah - Jalan Lingkar */
+ [[1.55,40,0,1],[20,64.15,1,0],[41,40,0,-1],[-30,5.55,-1,0],[-30,2.45,1,0]]                /* Sekolah - Jalan Pasar - barat */
+ ].forEach(function(W){try{var P=V306.rute(W,1);if(P&&P.length>40)LP.push(P);else console.warn("putaran306 gagal",JSON.stringify(W[1]))}catch(e){errOnce("pt306",e)}});return LP};
+V306.pilihAwal=function(P,a,b){var p=pl.position,L=[];for(var i=0;i<P.length;i+=3){var d=Math.hypot(P[i][0]-p.x,P[i][1]-p.z);if(d>a&&d<b&&!BL12.some(function(q){return Math.hypot(q.x-P[i][0],q.z-P[i][1])<9}))L.push(i)}return L.length?L[(Math.random()*L.length)|0]:-1};
+})();
+/* ===== kendaraan warga berkeliling lewat semua jalan ===== */
+(function(){
+var siap=0;
+/* sepeda dan becak: ikut putaran jalan, tidak hanya jalan utama */
+var v0=vehicles;vehicles=function(dt,ts){var R=siap?V306.putaran():[];VEH.forEach(function(v){if(!v.act||!v.P6)return;var l=LP12.get(v.g);if(l&&v.m6&&Math.hypot(l[0]-v.m6[0],l[1]-v.m6[1])>.0005){v.x=l[0];v.z=l[1]}v.s6=[v.x,v.z];v.dir=1;v.x=0;v.end=1e9});
+ var s=VEH.map(function(v){return v.act});v0(dt,ts);
+ VEH.forEach(function(v,i){if(!v.act){v.P6=null;return}var g=v.g;
+  if(!s[i]&&R.length&&Math.random()<.8){var P=R[(Math.random()*R.length)|0],k=V306.pilihAwal(P,55,130);if(k>=0){v.P6=P;v.i6=(k+1)%P.length;v.n6=0;v.d6=0;v.s6=[P[k][0],P[k][1]];g.rotation.y=Math.atan2(P[v.i6][0]-P[k][0],P[v.i6][1]-P[k][1]);v.x=P[k][0];v.z=P[k][1];g.position.set(v.x,0,v.z);v.m6=null;LP12.delete(g);return}}
+  if(!v.P6)return;var Q=v.P6,x=v.s6[0],z=v.s6[1],T=Q[v.i6],dx=T[0]-x,dz=T[1]-z,d=Math.hypot(dx,dz)||1,st=v.sp*dt;if(d<1){v.i6=(v.i6+1)%Q.length;v.n6++}
+  x+=dx/d*st;z+=dz/d*st;v.d6=(v.o6&&Math.hypot(x-v.o6[0],z-v.o6[1])<.6)?(v.d6||0)+dt:0;if(!v.d6)v.o6=[x,z];v.x=x;v.z=z;v.m6=[x,z];g.position.x=x;g.position.z=z;var a=Math.atan2(dx,dz)-g.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));g.rotation.y+=a*Math.min(1,dt*4);
+  var pd=Math.hypot(pl.position.x-x,pl.position.z-z);if((v.n6>420||v.d6>25||S.h>=17)&&pd>70||pd>210){v.act=0;v.P6=null;g.visible=false;v.wt=6+Math.random()*16}})};
+/* motor warga: tambah putaran ke daftar rute */
+var kt=kvTick12;kvTick12=function(dt){var b=KV12.map(function(k){return k.on});KV12.forEach(function(k){if(k.on&&k.d>1&&k.i>=KVP12[k.d].length-1&&Math.hypot(pl.position.x-k.x,pl.position.z-k.z)<110)k.i=1});var r=kt.apply(this,arguments);if(siap)KV12.forEach(function(k,i){if(k.on&&!b[i]&&k.d>1){var P=KVP12[k.d],j=V306.pilihAwal(P,60,170);if(j<0){k.on=0;return}k.i=j+1;k.x=P[j][0];k.z=P[j][1];var q=P[Math.min(P.length-1,j+1)];k.ry=Math.atan2(q[0]-k.x,q[1]-k.z)}});return r};
+/* tukang sayur: tiap hari jalurnya berbeda */
+var sy0=syRoute10;syRoute10=function(){var R=siap?V306.putaran():[];if(R.length<3)return sy0.apply(this,arguments);var P=R[[0,2,4,1][(S.day||0)%4]%R.length].map(function(q){return[q[0],q[1]]}),c=0;SY10.pts=P;SY10.cum=[0];for(var i=1;i<=P.length;i++){var a=P[i-1],b=P[i%P.length];c+=Math.hypot(b[0]-a[0],b[1]-a[1]);SY10.cum.push(c)}SY10.L=c;SY10.h6=S.day};
+/* kurir: sesekali datang lewat Jalan Pasar */
+var dp=dispatch;dispatch=function(o){var r=dp.apply(this,arguments);try{if(siap&&Math.random()<.5){var c=S.cr[S.cr.length-1],P=V306.rute([[20,64.15,1,0],[41,40,0,-1],[30,5.55,-1,0]]);if(P&&c&&c.i==1){c.p=P.concat(RT.slice(2));c.g.position.set(P[0][0],0,P[0][1]);c.g.rotation.y=Math.PI/2}}}catch(e){errOnce("kr306",e)}return r};
+/* satpam keliling: bergantian lewat jalan baru, di trotoar */
+var RR=[[[10.5,9.5],[-7,-.2],[-38,-.2],[-7,8.2],[10.5,9.5]],
+ [[10.5,9.5],[30,8.2],[42.3,30],[40,61.5],[4.2,61.5],[4.2,20],[10.5,9.5]],
+ [[10.5,9.5],[4.2,60],[4.2,98],[4.2,112],[-20,129.5],[-39.2,104],[-22,82.4],[-4.2,70],[-4.2,12],[10.5,9.5]],
+ [[10.5,9.5],[-7,8.2],[-48,8.4],[-102,8.4],[-48,-.2],[-7,-.2],[10.5,9.5]],
+ [[10.5,9.5],[60,-.2],[81.6,-10],[50,-34.5],[8,-43],[4.2,-20],[10.5,9.5]]],ke=0;
+var r7=ronda7;ronda7=function(dt,ts){var on=RND.on,b;if(!on&&siap&&V306.rnd!==ke){V306.rnd=ke;try{var W=RR[ke%RR.length],P=[];for(b=1;b<W.length;b++){var q=null;try{q=TRT303.rute(W[b-1][0],W[b-1][1],W[b][0],W[b][1])}catch(e){}P=P.concat(q||[W[b-1],W[b]])}if(P.length>3){RNR.length=0;P.forEach(function(p){RNR.push([p[0],p[1]])})}}catch(e){errOnce("rd306",e)}}var r=r7.apply(this,arguments);if(on&&!RND.on)ke++;return r};
+var t=0,c=cdTick12;cdTick12=function(dt,ts){var r=c.apply(this,arguments);if(!siap&&S.on){t+=dt;if(t>4&&PTS3.ok===1&&AB266.ok&&AC266.ok){try{V306.putaran().forEach(function(P){KVP12.push(P.concat([P[0]]))});siap=1;V306.siap=1;syRoute10()}catch(e){siap=1;errOnce("sp306",e)}}}
+ if(siap&&SY10.h6!==S.day&&!SY10.on)try{syRoute10()}catch(e){}return r};
 })();
